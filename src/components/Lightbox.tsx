@@ -140,7 +140,7 @@ export default function Lightbox({
           <button
             type="button"
             onClick={() => zoomBy(1 / 1.3)}
-            className="h-10 w-10 rounded-full bg-white/15 text-xl font-bold hover:bg-white/25"
+            className="flex h-10 w-10 items-center justify-center bg-white/15 text-xl font-bold hover:bg-white/25"
             aria-label="Zoom out"
           >
             −
@@ -149,7 +149,7 @@ export default function Lightbox({
           <button
             type="button"
             onClick={() => zoomBy(1.3)}
-            className="h-10 w-10 rounded-full bg-white/15 text-xl font-bold hover:bg-white/25"
+            className="flex h-10 w-10 items-center justify-center bg-white/15 text-xl font-bold hover:bg-white/25"
             aria-label="Zoom in"
           >
             +
@@ -157,17 +157,19 @@ export default function Lightbox({
           <button
             type="button"
             onClick={reset}
-            className="rounded-full bg-white/15 px-3 py-2 text-sm font-bold hover:bg-white/25"
+            className="bg-white/15 px-3 py-2 text-sm font-bold hover:bg-white/25"
           >
             Reset
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="h-10 w-10 rounded-full bg-white/15 text-xl font-bold hover:bg-white/25"
+            className="flex h-10 w-10 items-center justify-center bg-white/15 text-xl font-bold hover:bg-white/25"
             aria-label="Close viewer"
           >
-            ✕
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true">
+              <path d="M5 5l14 14M19 5L5 19" />
+            </svg>
           </button>
         </div>
       </div>

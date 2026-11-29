@@ -143,7 +143,7 @@ export default function AdminPage() {
       <main className="flex min-h-screen items-center justify-center bg-cream px-4">
         <form
           onSubmit={login}
-          className="w-full max-w-sm rounded-3xl bg-white p-7 shadow-xl"
+          className="w-full max-w-sm rounded-sm bg-white p-7 shadow-xl"
         >
           <h1 className="font-display text-2xl font-extrabold text-cocoa">Ice Cream Safa — Admin</h1>
           <p className="mt-1 text-sm text-cocoa-soft">
@@ -155,15 +155,15 @@ export default function AdminPage() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-xl border-2 border-cream-dark px-3 py-2.5 outline-none focus:border-candy-400"
+              className="mt-1 w-full rounded-sm border-2 border-cream-dark px-3 py-2.5 outline-none focus:border-candy-400"
               placeholder="Admin password"
               autoFocus
             />
           </label>
-          {loginError && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-bold text-red-700">{loginError}</p>}
+          {loginError && <p className="mt-3 rounded-sm bg-red-50 px-3 py-2 text-sm font-bold text-red-700">{loginError}</p>}
           <button
             type="submit"
-            className="mt-4 w-full rounded-full bg-candy-500 py-3 font-display font-extrabold text-white hover:bg-candy-600"
+            className="mt-4 w-full rounded-sm bg-candy-500 py-3 font-display font-extrabold text-white hover:bg-candy-600"
           >
             Sign in
           </button>
@@ -188,7 +188,7 @@ export default function AdminPage() {
   }
 
   const inputCls =
-    "mt-1 w-full rounded-xl border-2 border-cream-dark px-3 py-2 text-sm outline-none focus:border-candy-400";
+    "mt-1 w-full rounded-sm border-2 border-cream-dark px-3 py-2 text-sm outline-none focus:border-candy-400";
   const labelCls = "block text-xs font-extrabold uppercase tracking-wide text-cocoa-soft";
 
   return (
@@ -216,14 +216,14 @@ export default function AdminPage() {
               href="/"
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border-2 border-cream-dark bg-white px-4 py-2 text-sm font-bold text-cocoa"
+              className="rounded-sm border-2 border-cream-dark bg-white px-4 py-2 text-sm font-bold text-cocoa"
             >
               View site ↗
             </a>
             <button
               type="button"
               onClick={logout}
-              className="rounded-full border-2 border-cream-dark bg-white px-4 py-2 text-sm font-bold text-cocoa"
+              className="rounded-sm border-2 border-cream-dark bg-white px-4 py-2 text-sm font-bold text-cocoa"
             >
               Log out
             </button>
@@ -236,7 +236,7 @@ export default function AdminPage() {
               key={t}
               type="button"
               onClick={() => setTab(t)}
-              className={`rounded-full px-4 py-2 font-display text-sm font-extrabold ${
+              className={`rounded-sm px-4 py-2 font-display text-sm font-extrabold ${
                 tab === t ? "bg-candy-500 text-white shadow" : "bg-white text-cocoa-soft"
               }`}
             >
@@ -247,7 +247,7 @@ export default function AdminPage() {
             type="button"
             onClick={save}
             disabled={saving || !status?.hasToken}
-            className="ml-auto rounded-full bg-mint-500 px-5 py-2 font-display text-sm font-extrabold text-white shadow disabled:cursor-not-allowed disabled:opacity-50 hover:bg-mint-600"
+            className="ml-auto rounded-sm bg-mint-500 px-5 py-2 font-display text-sm font-extrabold text-white shadow disabled:cursor-not-allowed disabled:opacity-50 hover:bg-mint-600"
           >
             {saving ? "Saving…" : "Save to GitHub"}
           </button>
@@ -255,7 +255,7 @@ export default function AdminPage() {
 
         {saveMsg && (
           <p
-            className={`mt-4 rounded-2xl px-4 py-3 text-sm font-bold ${
+            className={`mt-4 rounded-sm px-4 py-3 text-sm font-bold ${
               saveMsg.ok ? "bg-mint-100 text-mint-600" : "bg-red-50 text-red-700"
             }`}
           >
@@ -263,7 +263,7 @@ export default function AdminPage() {
           </p>
         )}
         {!status?.hasToken && (
-          <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800">
+          <p className="mt-4 rounded-sm bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800">
             Saving is off: add a fine-grained GitHub personal access token (contents: read &amp;
             write, this repository only) as GITHUB_TOKEN in Vercel → Settings → Environment
             Variables, then redeploy. Until then you can edit here, but nothing will be saved.
@@ -272,7 +272,7 @@ export default function AdminPage() {
 
         {tab === "menu" && (
           <section className="mt-5">
-            <div className="rounded-3xl bg-white p-5 shadow-sm">
+            <div className="rounded-sm bg-white p-5 shadow-sm">
               <h2 className="font-display text-lg font-extrabold text-cocoa">Category labels</h2>
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {content.categories.map((cat) => (
@@ -320,7 +320,7 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={addItem}
-                className="ml-auto rounded-full bg-candy-500 px-4 py-2 font-display text-sm font-extrabold text-white hover:bg-candy-600"
+                className="ml-auto rounded-sm bg-candy-500 px-4 py-2 font-display text-sm font-extrabold text-white hover:bg-candy-600"
               >
                 + Add item
               </button>
@@ -328,13 +328,13 @@ export default function AdminPage() {
 
             <div className="mt-3 space-y-4">
               {content.items.map((item) => (
-                <article key={item.id} className="rounded-3xl bg-white p-5 shadow-sm">
+                <article key={item.id} className="rounded-sm bg-white p-5 shadow-sm">
                   <div className="flex items-start gap-4">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={item.photo}
                       alt=""
-                      className="h-20 w-20 shrink-0 rounded-2xl object-cover"
+                      className="h-20 w-20 shrink-0 rounded-sm object-cover"
                     />
                     <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
                       <label className={labelCls}>
@@ -420,7 +420,7 @@ export default function AdminPage() {
                     <button
                       type="button"
                       onClick={() => removeItem(item.id)}
-                      className="shrink-0 rounded-full bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-100"
+                      className="shrink-0 rounded-sm bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-100"
                     >
                       Remove
                     </button>
@@ -432,7 +432,7 @@ export default function AdminPage() {
         )}
 
         {tab === "shop" && (
-          <section className="mt-5 rounded-3xl bg-white p-5 shadow-sm">
+          <section className="mt-5 rounded-sm bg-white p-5 shadow-sm">
             <h2 className="font-display text-lg font-extrabold text-cocoa">Shop info</h2>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className={labelCls}>
@@ -562,7 +562,7 @@ export default function AdminPage() {
         )}
 
         {tab === "hero" && (
-          <section className="mt-5 rounded-3xl bg-white p-5 shadow-sm">
+          <section className="mt-5 rounded-sm bg-white p-5 shadow-sm">
             <h2 className="font-display text-lg font-extrabold text-cocoa">Hero section</h2>
             <div className="mt-3 grid grid-cols-1 gap-3">
               <label className={labelCls}>
@@ -616,7 +616,7 @@ export default function AdminPage() {
               <img
                 src={content.hero.photo}
                 alt="Hero preview"
-                className="mt-1 h-56 w-full rounded-2xl object-cover"
+                className="mt-1 h-56 w-full rounded-sm object-cover"
               />
             </div>
           </section>

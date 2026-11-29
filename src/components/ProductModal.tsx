@@ -4,14 +4,43 @@ import { useEffect, useState } from "react";
 import Lightbox from "./Lightbox";
 import { formatPrice, waLink, type MenuItem } from "@/lib/content";
 
-/* Beautiful product detail: big photo (tap to open the zoom + pan
- * lightbox), flavours, quantity, add to cart and direct WhatsApp order. */
+/* Premium product detail: big 16/9 photo (tap to open the zoom + pan
+ * lightbox), category tag, flavours, quantity, add to cart and direct
+ * WhatsApp order — sharp 2px corners, cocoa + pink + cream. */
+
+function CloseIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true">
+      <path d="M5 5l14 14M19 5L5 19" />
+    </svg>
+  );
+}
+
+function ZoomIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="M21 21l-4.5-4.5M11 8v6M8 11h6" />
+    </svg>
+  );
+}
+
+function CartIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
+      <path d="M3 4h2.5l2.2 11.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 8H6" />
+      <circle cx="10" cy="20.5" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="17.5" cy="20.5" r="1.4" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 export default function ProductModal({
   item,
   currency,
   whatsapp,
   shopName,
+  categoryLabel,
   onAdd,
   onClose,
 }: {
@@ -19,6 +48,7 @@ export default function ProductModal({
   currency: string;
   whatsapp: string;
   shopName: string;
+  categoryLabel: string;
   onAdd: (item: MenuItem, qty: number) => void;
   onClose: () => void;
 }) {
@@ -45,11 +75,11 @@ export default function ProductModal({
   return (
     <>
       <div
-        className="fixed inset-0 z-[70] flex items-end justify-center bg-cocoa/60 p-0 backdrop-blur-[2px] animate-fade-in sm:items-center sm:p-6"
+        className="fixed inset-0 z-[70] flex items-end justify-center bg-cocoa-3/80 p-0 animate-fade-in sm:items-center sm:p-6"
         onClick={onClose}
       >
         <div
-          className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl animate-pop sm:rounded-3xl"
+          className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto bg-white shadow-2xl animate-pop"
           onClick={(e) => e.stopPropagation()}
           role="dialog"
           aria-label={item.name}
@@ -57,10 +87,10 @@ export default function ProductModal({
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-lg font-bold text-cocoa shadow hover:bg-white"
+            className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center bg-white text-cocoa shadow-lg transition hover:bg-candy-500 hover:text-white"
             aria-label="Close"
           >
-            ✕
+            <CloseIcon className="h-5 w-5" />
           </button>
 
           <div className="relative">
@@ -69,36 +99,42 @@ export default function ProductModal({
               src={item.photo}
               alt={item.name}
               onClick={() => setLightbox(true)}
-              className="h-72 w-full cursor-zoom-in object-cover sm:h-96"
+              className="aspect-video w-full cursor-zoom-in object-cover"
             />
             <button
               type="button"
               onClick={() => setLightbox(true)}
-              className="absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-bold text-white"
+              className="absolute bottom-3 right-3 flex items-center gap-1.5 bg-cocoa/85 px-3 py-2 text-xs font-bold text-white transition hover:bg-cocoa"
             >
-              🔍 Tap photo to zoom
+              <ZoomIcon className="h-4 w-4" /> Tap photo to zoom
             </button>
-            <span className="absolute left-3 top-3 rounded-full bg-candy-500 px-3 py-1 text-sm font-extrabold text-white shadow">
+            <span className="absolute right-3 top-3 bg-candy-500 px-3 py-1.5 font-display text-base font-extrabold text-white">
               {formatPrice(item.price, currency)}
+            </span>
+            <span className="absolute left-3 top-3 bg-cocoa px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
+              {categoryLabel}
             </span>
           </div>
 
-          <div className="p-5 sm:p-7">
-            <h3 className="font-display text-2xl font-extrabold leading-tight text-cocoa sm:text-3xl">
+          <div className="p-6 sm:p-8">
+            <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-candy-600">
+              {categoryLabel}
+            </p>
+            <h3 className="mt-2 font-display text-3xl font-extrabold leading-tight text-cocoa sm:text-4xl">
               {item.name}
             </h3>
-            <p className="mt-2 leading-relaxed text-cocoa-soft">{item.description}</p>
+            <p className="mt-3 text-base leading-relaxed text-cocoa-soft">{item.description}</p>
 
             {item.flavours.length > 0 && (
-              <div className="mt-4">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-cocoa-soft">
+              <div className="mt-5">
+                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-cocoa-soft">
                   Flavours
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {item.flavours.map((f) => (
                     <span
                       key={f}
-                      className="rounded-full bg-mint-100 px-3 py-1 text-sm font-bold text-mint-600"
+                      className="border border-candy-300 bg-white px-3 py-1.5 text-sm font-bold text-candy-600"
                     >
                       {f}
                     </span>
@@ -107,21 +143,32 @@ export default function ProductModal({
               </div>
             )}
 
-            <div className="mt-6 flex items-center gap-3">
-              <div className="flex items-center rounded-full border-2 border-cream-dark">
+            <div className="mt-6 flex items-center gap-4 border-t border-cocoa/10 pt-5">
+              <div>
+                <p className="font-display text-3xl font-extrabold leading-none text-cocoa">
+                  {formatPrice(item.price, currency)}
+                </p>
+                <p className="mt-1 text-xs font-bold text-cocoa-soft">
+                  Flat price — same as everything on the menu
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex items-center gap-3">
+              <div className="flex items-center border-2 border-cocoa">
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  className="flex h-11 w-11 items-center justify-center text-xl font-extrabold text-cocoa"
+                  className="flex h-12 w-11 items-center justify-center text-xl font-extrabold text-cocoa transition hover:bg-cream-2"
                   aria-label="Decrease quantity"
                 >
                   −
                 </button>
-                <span className="w-8 text-center text-lg font-extrabold">{qty}</span>
+                <span className="w-10 text-center font-display text-lg font-extrabold text-cocoa">{qty}</span>
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.min(20, q + 1))}
-                  className="flex h-11 w-11 items-center justify-center text-xl font-extrabold text-cocoa"
+                  className="flex h-12 w-11 items-center justify-center text-xl font-extrabold text-cocoa transition hover:bg-cream-2"
                   aria-label="Increase quantity"
                 >
                   +
@@ -133,9 +180,9 @@ export default function ProductModal({
                   onAdd(item, qty);
                   onClose();
                 }}
-                className="flex-1 rounded-full bg-candy-500 px-4 py-3 font-display text-base font-extrabold text-white shadow-lg shadow-candy-500/30 transition hover:bg-candy-600"
+                className="flex flex-1 items-center justify-center gap-2 bg-candy-500 px-4 py-3.5 font-display text-base font-extrabold text-white transition hover:bg-candy-600"
               >
-                Add to cart • {formatPrice(item.price * qty, currency)}
+                <CartIcon className="h-5 w-5" /> Add to cart • {formatPrice(item.price * qty, currency)}
               </button>
             </div>
 
@@ -143,7 +190,7 @@ export default function ProductModal({
               href={directOrder}
               target="_blank"
               rel="noreferrer"
-              className="mt-3 flex items-center justify-center gap-2 rounded-full bg-mint-500 px-4 py-3 font-display text-base font-extrabold text-white shadow-lg shadow-mint-500/30 transition hover:bg-mint-600"
+              className="mt-3 flex items-center justify-center gap-2 bg-whatsapp px-4 py-3.5 font-display text-base font-extrabold text-white transition hover:brightness-110"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
                 <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.6 7.6 0 0 1-1.4-1.7c-.1-.3 0-.4.1-.5l.4-.4c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z" />

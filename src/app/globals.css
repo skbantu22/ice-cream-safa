@@ -1,10 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Baloo 2", "Nunito", ui-rounded, system-ui, sans-serif;
-  --font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Baloo 2", "Archivo", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Ice Cream Safa — neon pink + pastel mint + cream, from the shop itself */
+  /* Ice Cream Safa — deep cocoa + hot pink + warm cream + gold (preview v2) */
+  --color-cocoa: #2b1a22;
+  --color-cocoa-2: #3b2231;
+  --color-cocoa-3: #1d1016;
+  --color-cocoa-soft: #6d4a5d;
+
   --color-candy-50: #fff0f6;
   --color-candy-100: #ffd6e7;
   --color-candy-200: #ffb1d2;
@@ -22,16 +27,19 @@
   --color-mint-500: #1da87c;
   --color-mint-600: #128765;
 
-  --color-cream: #fff7ef;
-  --color-cream-dark: #ffedd9;
-  --color-cocoa: #3b2231;
-  --color-cocoa-soft: #6d4a5d;
+  --color-cream: #fdf6ee;
+  --color-cream-2: #f7ead9;
+  --color-gold: #f5a623;
+
+  --color-whatsapp: #25d366;
+
+  /* Sharp corners everywhere — 2px, the house style. */
+  --radius-sm: 2px;
 
   --animate-marquee: marquee 28s linear infinite;
   --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.4s ease both;
   --animate-pop: pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-wiggle: wiggle 2.4s ease-in-out infinite;
 }
 
 @keyframes marquee {
@@ -49,10 +57,6 @@
 @keyframes pop {
   from { opacity: 0; transform: scale(0.96); }
   to { opacity: 1; transform: scale(1); }
-}
-@keyframes wiggle {
-  0%, 100% { transform: rotate(-2deg); }
-  50% { transform: rotate(2deg); }
 }
 
 html {
@@ -76,4 +80,10 @@ body {
   touch-action: none;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }

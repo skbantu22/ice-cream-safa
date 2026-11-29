@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Baloo_2, Nunito } from "next/font/google";
+import { Archivo, Baloo_2 } from "next/font/google";
 import "./globals.css";
 
 const display = Baloo_2({
@@ -9,9 +9,9 @@ const display = Baloo_2({
   display: "swap",
 });
 
-const body = Nunito({
+const body = Archivo({
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   display: "swap",
 });
