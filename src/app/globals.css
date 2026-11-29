@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo 2", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Ice Cream Safa — neon pink + pastel mint + cream, from the shop itself */
+  --color-candy-50: #fff0f6;
+  --color-candy-100: #ffd6e7;
+  --color-candy-200: #ffb1d2;
+  --color-candy-300: #ff8abd;
+  --color-candy-400: #ff5c9d;
+  --color-candy-500: #f73d88;
+  --color-candy-600: #e0226f;
+  --color-candy-700: #bd1759;
+
+  --color-mint-50: #eefcf4;
+  --color-mint-100: #c9f5e3;
+  --color-mint-200: #96eac8;
+  --color-mint-300: #5fdcae;
+  --color-mint-400: #34c795;
+  --color-mint-500: #1da87c;
+  --color-mint-600: #128765;
+
+  --color-cream: #fff7ef;
+  --color-cream-dark: #ffedd9;
+  --color-cocoa: #3b2231;
+  --color-cocoa-soft: #6d4a5d;
+
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.4s ease both;
+  --animate-pop: pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-wiggle: wiggle 2.4s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-cocoa);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.lightbox-img {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
