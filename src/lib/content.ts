@@ -22,6 +22,10 @@ export interface MenuItem {
   /** Extra photos shown in the product-details gallery (2–3 angles).
    * Optional — when absent or empty the gallery falls back to [photo]. */
   photos?: string[];
+  /** Optional video — a YouTube link (watch / youtu.be / embed / shorts)
+   * or a direct video file URL (.mp4/.webm). Shown in the product-details
+   * modal. Set from the admin panel; empty means no video. */
+  video?: string;
   description: string;
   flavours: string[];
 }
@@ -177,6 +181,9 @@ export function mergeContent(partial: unknown): SiteContent {
               photos: it.photos.filter((p): p is string => typeof p === "string"),
             }
           : {}),
+        ...(typeof it.video === "string" && it.video.trim()
+          ? { video: it.video.trim() }
+          : {}),
         description: typeof it.description === "string" ? it.description : "",
         flavours: Array.isArray(it.flavours)
           ? it.flavours.filter((f): f is string => typeof f === "string")
@@ -197,6 +204,21 @@ export async function fetchContent(): Promise<SiteContent> {
   } catch {
     return JSON.parse(JSON.stringify(DEFAULT_CONTENT));
   }
+}
+
+/** YouTube embed URL from a pasted link (watch?v=, youtu.be, /embed/,
+ * /shorts/, /live/). Returns null when the URL is not a YouTube link. */
+export function youtubeEmbedUrl(url: string): string | null {
+  const m =
+    url.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/) ||
+    url.match(/youtube\.com\/watch\?.*[?&]v=([A-Za-z0-9_-]{11})/);
+  if (!m) return null;
+  return `https://www.youtube.com/embed/${m[1]}`;
+}
+
+/** True when the URL points to a direct video file (.mp4/.webm/.mov). */
+export function isDirectVideoUrl(url: string): boolean {
+  return /\.(mp4|webm|mov)(\?|#|$)/i.test(url.trim());
 }
 
 export function formatPrice(price: number, currency: string, lang: Lang = "en"): string {

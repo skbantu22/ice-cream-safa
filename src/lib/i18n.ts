@@ -125,6 +125,7 @@ const STRINGS: Dict = {
   "modal.backTo": { en: "Back to {cat}", ar: "العودة إلى {cat}" },
   "modal.home": { en: "Home", ar: "الرئيسية" },
   "modal.flavours": { en: "Flavours", ar: "النكهات" },
+  "modal.video": { en: "Watch video", ar: "شاهد الفيديو" },
   "modal.flatNote": {
     en: "Flat price — same as everything on the menu",
     ar: "سعر موحد — مثل كل شيء في القائمة",

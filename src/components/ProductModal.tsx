@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Lightbox from "./Lightbox";
-import { buildOrderMessage, formatPrice, waLink, type MenuItem } from "@/lib/content";
+import { buildOrderMessage, formatPrice, isDirectVideoUrl, waLink, youtubeEmbedUrl, type MenuItem } from "@/lib/content";
 import { flavourLabel, t, type Lang } from "@/lib/i18n";
 
 /* Premium product detail: big 16/9 photo (tap to open the zoom + pan
@@ -90,6 +90,11 @@ export default function ProductModal({
     whatsapp,
     buildOrderMessage([{ item, qty }], currency, shopName, lang)
   );
+
+  /* Optional product video — a YouTube link (embed) or a direct .mp4/.webm
+   * file. Set from the admin panel; nothing renders when absent/invalid. */
+  const videoEmbed = item.video ? youtubeEmbedUrl(item.video) : null;
+  const videoFile = item.video && !videoEmbed && isDirectVideoUrl(item.video) ? item.video : null;
 
   return (
     <>
@@ -213,6 +218,27 @@ export default function ProductModal({
                       {flavourLabel(lang, f)}
                     </span>
                   ))}
+                </div>
+              </div>
+            )}
+
+            {(videoEmbed || videoFile) && (
+              <div className="mt-6">
+                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-forest-soft">
+                  {t(lang, "modal.video")}
+                </p>
+                <div className="mt-2 aspect-video w-full overflow-hidden bg-forest-3">
+                  {videoEmbed ? (
+                    <iframe
+                      src={videoEmbed}
+                      title={`${item.name} video`}
+                      className="h-full w-full"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <video src={videoFile!} controls playsInline preload="metadata" className="h-full w-full object-cover" />
+                  )}
                 </div>
               </div>
             )}

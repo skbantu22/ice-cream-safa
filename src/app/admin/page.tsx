@@ -527,6 +527,20 @@ export default function AdminPage() {
                                 }
                               />
                             </label>
+                            <label className={`${labelCls} sm:col-span-2`}>
+                              Video (YouTube link or direct video URL)
+                              <input
+                                className={inputCls}
+                                type="url"
+                                placeholder="https://www.youtube.com/watch?v=... — leave empty for no video"
+                                value={item.video || ""}
+                                onChange={(e) => updateItem(item.id, { video: e.target.value })}
+                              />
+                              <span className="mt-1 block text-[11px] font-semibold normal-case tracking-normal text-mut">
+                                Paste a YouTube link or a direct .mp4/.webm link. The video plays in the
+                                product-details popup. Leave empty to show no video.
+                              </span>
+                            </label>
                           </div>
                           <div className="mt-4 flex justify-end gap-2">
                             <button
