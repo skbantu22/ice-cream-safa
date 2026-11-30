@@ -219,7 +219,7 @@ export default function ProductModal({
 
             <div className="mt-6 flex items-center gap-4 border-t border-line pt-5">
               <div>
-                <p className="font-display text-3xl font-extrabold leading-none text-forest">
+                <p className="font-display text-3xl font-extrabold leading-none text-gold">
                   {formatPrice(item.price, currency, lang)}
                 </p>
                 <p className="mt-1 text-xs font-bold text-forest-soft">

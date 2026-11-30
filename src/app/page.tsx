@@ -627,7 +627,7 @@ export default function HomePage() {
                     {item.name}
                   </h3>
                   <div className="mt-auto flex items-baseline gap-2 border-t border-line pt-4">
-                    <span className="font-display text-xl font-bold text-forest">
+                    <span className="font-display text-xl font-bold text-gold">
                       {formatPrice(item.price, content.currency, lang)}
                     </span>
                     <span className="text-xs font-medium text-mut">{t(lang, "menu.flatPrice")}</span>
