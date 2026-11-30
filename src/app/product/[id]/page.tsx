@@ -196,7 +196,7 @@ export default function ProductPage() {
               {showVideo && (videoEmbed || videoFile) ? (
                 <div
                   className={`w-full bg-forest-3 ${
-                    item.video.includes("/shorts/")
+                    item.video?.includes("/shorts/")
                       ? "mx-auto aspect-[9/16] max-w-[360px]"
                       : "aspect-square"
                   }`}
@@ -363,7 +363,7 @@ export default function ProductPage() {
             </h2>
             <div
               className={`mt-4 overflow-hidden bg-forest-3 ${
-                item.video.includes("/shorts/")
+                item.video?.includes("/shorts/")
                   ? "mx-auto aspect-[9/16] w-full max-w-[360px]"
                   : "aspect-video w-full max-w-2xl"
               }`}
