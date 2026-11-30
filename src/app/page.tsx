@@ -15,6 +15,7 @@ import {
   catLabelFor,
   flavourLabel,
   itemCountText,
+  itemNameFor,
   t,
   type Lang,
 } from "@/lib/i18n";
@@ -276,7 +277,7 @@ export default function HomePage() {
 
   const addToCart = (item: MenuItem, qty: number) => {
     setCart((c) => ({ ...c, [item.id]: Math.min(20, (c[item.id] ?? 0) + qty) }));
-    showToast(t(lang, "toast.added", { name: item.name, price: formatPrice(item.price * qty, content.currency, lang) }));
+    showToast(t(lang, "toast.added", { name: itemNameFor(lang, item.id, item.name), price: formatPrice(item.price * qty, content.currency, lang) }));
   };
 
   const setQty = (itemId: string, qty: number) => {
@@ -613,7 +614,7 @@ export default function HomePage() {
                 className="group flex cursor-pointer flex-col overflow-hidden border border-line bg-white transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_10px_30px_rgba(30,138,74,0.10)]"
                 onClick={() => setSelected(item)}
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-cream-2">
+                <div className="relative aspect-square overflow-hidden bg-cream-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.photo}
@@ -627,7 +628,7 @@ export default function HomePage() {
                     {catLabel.get(item.category) ?? item.category}
                   </p>
                   <h3 className="mt-1 truncate font-display text-lg font-bold leading-snug text-forest sm:text-[22px]">
-                    {item.name}
+                    {itemNameFor(lang, item.id, item.name)}
                   </h3>
                   <div className="mt-auto flex items-baseline gap-2 border-t border-line pt-4">
                     <span className="font-display text-xl font-bold text-gold">
@@ -639,7 +640,7 @@ export default function HomePage() {
                     <a
                       href={waLink(
                         shop.whatsapp,
-                        `${t(lang, "wa.helloOrder", { shop: shop.name })}\n• 1 × ${item.name} — ${formatPrice(item.price, content.currency, lang)}\n${t(lang, "wa.total", { price: formatPrice(item.price, content.currency, lang) })}\n${t(lang, "wa.thanks")}`
+                        `${t(lang, "wa.helloOrder", { shop: shop.name })}\n• 1 × ${itemNameFor(lang, item.id, item.name)} — ${formatPrice(item.price, content.currency, lang)}\n${t(lang, "wa.total", { price: formatPrice(item.price, content.currency, lang) })}\n${t(lang, "wa.thanks")}`
                       )}
                       target="_blank"
                       rel="noreferrer"

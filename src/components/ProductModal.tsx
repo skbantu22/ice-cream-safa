@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Lightbox from "./Lightbox";
 import { buildOrderMessage, formatPrice, isDirectVideoUrl, waLink, youtubeEmbedUrl, type MenuItem } from "@/lib/content";
-import { flavourLabel, t, type Lang } from "@/lib/i18n";
+import { flavourLabel, itemNameFor, t, type Lang } from "@/lib/i18n";
 
 /* Premium product detail: big 16/9 photo (tap to open the zoom + pan
  * lightbox), category tag, flavours, quantity, add to cart and direct
@@ -242,14 +242,14 @@ export default function ProductModal({
                   {categoryLabel}
                 </button>
                 <span aria-hidden="true" className="text-gold">{lang === "ar" ? "‹" : "›"}</span>
-                <span className="text-forest">{item.name}</span>
+                <span className="text-forest">{itemNameFor(lang, item.id, item.name)}</span>
               </nav>
             </div>
             <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-gold">
               {categoryLabel}
             </p>
             <h3 className="mt-2 font-display text-3xl font-extrabold leading-tight text-forest sm:text-4xl">
-              {item.name}
+              {itemNameFor(lang, item.id, item.name)}
             </h3>
             <p className="mt-3 text-base leading-relaxed text-forest-soft">{item.description}</p>
 

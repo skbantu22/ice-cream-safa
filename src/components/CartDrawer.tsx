@@ -1,7 +1,7 @@
 "use client";
 
 import { buildOrderMessage, formatPrice, waLink, type CartLine } from "@/lib/content";
-import { itemCountText, t, type Lang } from "@/lib/i18n";
+import { itemCountText, itemNameFor, t, type Lang } from "@/lib/i18n";
 
 /* Slide-in cart drawer — Bismillah style: deep green header with a gold
  * underline and item-count pill, clean white item rows with a gold left
@@ -116,7 +116,7 @@ export default function CartDrawer({
                     />
                     <div className="flex min-w-0 flex-1 flex-col">
                       <p className="line-clamp-2 font-display text-[17px] font-bold leading-snug text-forest">
-                        {item.name}
+                        {itemNameFor(lang, item.id, item.name)}
                       </p>
                       <p className="mt-0.5 text-sm font-bold text-gold">
                         {t(lang, "cart.each", { price: formatPrice(item.price, currency, lang) })}

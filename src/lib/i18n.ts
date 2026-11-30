@@ -25,6 +25,45 @@ export const CATEGORY_AR: Record<string, string> = {
   special: "القائمة الخاصة",
 };
 
+/** Arabic name for each product (by item id). */
+export const ITEM_AR: Record<string, string> = {
+  "cone-vanilla": "كون الفانيليا الكلاسيكي",
+  "cone-rainbow": "كون قوس قزح",
+  "cone-mango": "كون المانجو السحري",
+  "choc-dip": "كون الشوكولاتة المغموسة",
+  "choc-nutty": "كون الشوكولاتة بالمكسرات",
+  "choc-oreo": "كون الأوريو المقرمش",
+  "plate-vanilla": "طبق الفانيليا الحالم",
+  "plate-strawberry": "طبق الفراولة السحابي",
+  "plate-mango": "طبق المانجو تانجو",
+  "chocplate-waffle": "وعاء الوافل بالشوكولاتة",
+  "chocplate-brownie": "طبق البراوني بالشوكولاتة",
+  "chocplate-nutella": "طبق النوتيلا بالشوكولاتة",
+  "cup-rainbow": "كوب قوس قزح",
+  "cup-oreo": "كوب الأوريو",
+  "cup-berry": "كوب التوت",
+  "cup-fudge": "كوب فادج الشوكولاتة",
+  "box-family": "علبة العائلة",
+  "box-party": "علبة الحفلات",
+  "box-rainbow": "علبة قوس قزح",
+  "box-safa": "علبة صفا الخاصة",
+  "mini-vanilla": "كوب الفانيليا الصغير",
+  "mini-strawberry": "كوب الفراولة الصغير",
+  "mini-mix": "كوب الميني المشكل",
+  "juice-strawberry": "عصير الفراولة الطازج",
+  "juice-mango": "عصير المانجو الطازج",
+  "juice-mixed": "عصير الفواكه المشكل",
+  "special-safa": "صنداي صفا المميز",
+  "special-falooda": "فالودا ملكي",
+  "special-cake": "شريحة كيك الآيس كريم",
+  "cone-choco-sprinkle": "كون الشوكولاتة بالرشات",
+  "cup-sundae-delight": "كوب صنداي ديلايت",
+  "box-rainbow-party": "علبة حفلة قوس قزح",
+  "juice-berry-blast": "عصير التوت",
+  "special-golden-sundae": "صنداي الذهبي المميز",
+  "mini-choco-cup": "كوب الشوكولاتة الصغير",
+};
+
 /** Arabic label for each flavour chip. */
 export const FLAVOUR_AR: Record<string, string> = {
   Vanilla: "فانيليا",
@@ -204,6 +243,13 @@ export function t(lang: Lang, key: string, vars?: Record<string, string | number
 export function catLabelFor(lang: Lang, id: string, enLabel: string): string {
   if (lang === "ar") return CATEGORY_AR[id] ?? enLabel;
   return enLabel;
+}
+
+/** Product name in the current language (Arabic map, else the English
+ * name from content.json). */
+export function itemNameFor(lang: Lang, id: string, enName: string): string {
+  if (lang === "ar") return ITEM_AR[id] ?? enName;
+  return enName;
 }
 
 /** Flavour chip label in the current language. */

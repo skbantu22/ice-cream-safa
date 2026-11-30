@@ -5,7 +5,7 @@
  * edits the same file and commits it to GitHub (see /api/admin/save). */
 
 import type { Lang } from "./i18n";
-import { priceText, t } from "./i18n";
+import { itemNameFor, priceText, t } from "./i18n";
 
 export interface Category {
   id: string;
@@ -245,7 +245,7 @@ export function buildOrderMessage(
   let total = 0;
   for (const { item, qty } of lines) {
     total += item.price * qty;
-    parts.push(`• ${qty} × ${item.name} — ${formatPrice(item.price * qty, currency, lang)}`);
+    parts.push(`• ${qty} × ${itemNameFor(lang, item.id, item.name)} — ${formatPrice(item.price * qty, currency, lang)}`);
   }
   parts.push(t(lang, "wa.total", { price: formatPrice(total, currency, lang) }));
   parts.push(t(lang, "wa.thanks"));
