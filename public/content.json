@@ -87,6 +87,20 @@
         "/photos/hd-cones.jpg",
         "/photos/hd-vanilla-cone.jpg",
         "/photos/hd-mini.jpg"
+      ],
+      "reviews": [
+        {
+          "name": "Sara K.",
+          "rating": 5,
+          "text": "So colourful and delicious! The rainbow swirl is my favourite cone in Al Nuzha.",
+          "date": "2026-11-27"
+        },
+        {
+          "name": "Bilal H.",
+          "rating": 5,
+          "text": "Crunchy cone, creamy ice cream, great price. Highly recommended.",
+          "date": "2026-11-22"
+        }
       ]
     },
     {
@@ -120,6 +134,20 @@
         "/photos/hd-choc-cone.jpg",
         "/photos/hd-choc-sundae.jpg",
         "/photos/hd-cones.jpg"
+      ],
+      "reviews": [
+        {
+          "name": "Ayesha M.",
+          "rating": 5,
+          "text": "The chocolate dip is thick and tasty. Perfect after a hot day in Makkah.",
+          "date": "2026-11-26"
+        },
+        {
+          "name": "Omar F.",
+          "rating": 4,
+          "text": "Good cone, nice chocolate coating. My family enjoys it every time.",
+          "date": "2026-11-18"
+        }
       ]
     },
     {
@@ -154,6 +182,20 @@
         "/photos/hd-choc-cone.jpg",
         "/photos/hd-choc-sundae.jpg",
         "/photos/hd-cones.jpg"
+      ],
+      "reviews": [
+        {
+          "name": "Huda N.",
+          "rating": 5,
+          "text": "Oreo crunch on top is amazing. Best 10 SAR ice cream I have tried.",
+          "date": "2026-11-24"
+        },
+        {
+          "name": "Yusuf T.",
+          "rating": 5,
+          "text": "Fresh and crunchy. The kids ask for it again and again.",
+          "date": "2026-11-19"
+        }
       ]
     },
     {
@@ -253,6 +295,20 @@
         "/photos/hd-choc-sundae.jpg",
         "/photos/hd-berry-cup.jpg",
         "/photos/hd-choc-cone.jpg"
+      ],
+      "reviews": [
+        {
+          "name": "Layla A.",
+          "rating": 5,
+          "text": "Nutella plate is rich and creamy. A must try for chocolate lovers!",
+          "date": "2026-11-23"
+        },
+        {
+          "name": "Khalid M.",
+          "rating": 4,
+          "text": "Very tasty and filling. Good value for money.",
+          "date": "2026-11-15"
+        }
       ]
     },
     {
@@ -271,6 +327,20 @@
         "/photos/hd-cups.jpg",
         "/photos/hd-berry-cup.jpg",
         "/photos/hd-choc-sundae.jpg"
+      ],
+      "reviews": [
+        {
+          "name": "Noura S.",
+          "rating": 5,
+          "text": "Beautiful colours and great taste. The cup is perfect for kids.",
+          "date": "2026-11-21"
+        },
+        {
+          "name": "Ibrahim K.",
+          "rating": 5,
+          "text": "Fresh, sweet and cold. Exactly what you want in Makkah heat.",
+          "date": "2026-11-14"
+        }
       ]
     },
     {
@@ -340,6 +410,20 @@
         "/photos/hd-box.jpg",
         "/photos/hd-cones.jpg",
         "/photos/hd-special.jpg"
+      ],
+      "reviews": [
+        {
+          "name": "Umm Maryam",
+          "rating": 5,
+          "text": "The family box is perfect for us — everyone gets their favourite flavour. Great price!",
+          "date": "2026-11-20"
+        },
+        {
+          "name": "Abdul Rahman",
+          "rating": 5,
+          "text": "Big box, lots of flavours, and the kids loved the sprinkles.",
+          "date": "2026-11-12"
+        }
       ]
     },
     {
@@ -478,6 +562,20 @@
         "/photos/hd-juice.jpg",
         "/photos/hd-berry-cup.jpg",
         "/photos/hd-cups.jpg"
+      ],
+      "reviews": [
+        {
+          "name": "Reem A.",
+          "rating": 5,
+          "text": "Fresh mango juice, thick and sweet. Tastes like real mangoes!",
+          "date": "2026-11-25"
+        },
+        {
+          "name": "Tariq B.",
+          "rating": 4,
+          "text": "Refreshing and fresh. Good with ice cream too.",
+          "date": "2026-11-17"
+        }
       ]
     },
     {
@@ -514,7 +612,27 @@
         "/photos/hd-berry-cup.jpg",
         "/photos/hd-choc-sundae.jpg"
       ],
-      "video": "https://youtube.com/shorts/5T4bfWRGyl0"
+      "video": "https://youtube.com/shorts/5T4bfWRGyl0",
+      "reviews": [
+        {
+          "name": "Ahmed R.",
+          "rating": 5,
+          "text": "Best sundae in Makkah! Creamy, fresh and the chocolate sauce is perfect. Worth every riyal.",
+          "date": "2026-11-28"
+        },
+        {
+          "name": "Fatima S.",
+          "rating": 5,
+          "text": "My kids love it. Big portion for just 10 SAR, and the shop is clean and friendly.",
+          "date": "2026-11-25"
+        },
+        {
+          "name": "Mohammed A.",
+          "rating": 4,
+          "text": "Very good taste and fresh soft-serve. I come here after every Jummah prayer.",
+          "date": "2026-11-20"
+        }
+      ]
     },
     {
       "category": "special",
@@ -531,6 +649,20 @@
         "/photos/hd-cups.jpg",
         "/photos/hd-special.jpg",
         "/photos/hd-choc-sundae.jpg"
+      ],
+      "reviews": [
+        {
+          "name": "Zainab K.",
+          "rating": 5,
+          "text": "Royal falooda is so rich and delicious. The best falooda in Makkah!",
+          "date": "2026-11-22"
+        },
+        {
+          "name": "Hassan R.",
+          "rating": 5,
+          "text": "Creamy, sweet and full of flavour. I order it every visit.",
+          "date": "2026-11-16"
+        }
       ]
     },
     {
@@ -635,6 +767,20 @@
       "flavours": [
         "Vanilla",
         "Chocolate"
+      ],
+      "reviews": [
+        {
+          "name": "Maryam S.",
+          "rating": 5,
+          "text": "Golden sundae looks premium and tastes even better. A real treat!",
+          "date": "2026-11-27"
+        },
+        {
+          "name": "Salman A.",
+          "rating": 5,
+          "text": "Beautiful presentation and amazing taste. Worth trying.",
+          "date": "2026-11-13"
+        }
       ]
     },
     {

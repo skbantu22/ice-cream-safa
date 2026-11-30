@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import CartDrawer from "@/components/CartDrawer";
 import Lightbox from "@/components/Lightbox";
 import ProductCard from "@/components/ProductCard";
+import Reviews from "@/components/Reviews";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { CartIcon, GridIcon, HomeIcon, UserIcon, WhatsAppIcon, ZoomIcon } from "@/components/icons";
@@ -382,6 +383,10 @@ export default function ProductPage() {
             </div>
           </section>
         )}
+
+        {/* Customer reviews — like a good e-commerce site, under the
+            description (average stars, review list, write-a-review form). */}
+        <Reviews itemId={item.id} reviews={item.reviews ?? []} lang={lang} />
 
         {/* Related products — same category, with a short description */}
         {related.length > 0 && (

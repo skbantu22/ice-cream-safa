@@ -13,6 +13,16 @@ export interface Category {
   image: string;
 }
 
+/** A customer review for a product (shown under the description, like a
+ * good e-commerce site). Stored in content.json per item; customers can
+ * also leave one from the product page (saved on their own device). */
+export interface Review {
+  name: string;
+  rating: number; // 1–5 stars
+  text: string;
+  date: string; // e.g. "2026-11-28"
+}
+
 export interface MenuItem {
   id: string;
   name: string;
@@ -26,6 +36,8 @@ export interface MenuItem {
    * or a direct video file URL (.mp4/.webm). Shown in the product-details
    * modal. Set from the admin panel; empty means no video. */
   video?: string;
+  /** Optional customer reviews, shown under the description. */
+  reviews?: Review[];
   description: string;
   flavours: string[];
 }
@@ -183,6 +195,24 @@ export function mergeContent(partial: unknown): SiteContent {
           : {}),
         ...(typeof it.video === "string" && it.video.trim()
           ? { video: it.video.trim() }
+          : {}),
+        ...(Array.isArray(it.reviews)
+          ? {
+              reviews: it.reviews
+                .filter(
+                  (r): r is Review =>
+                    !!r &&
+                    typeof r.name === "string" &&
+                    typeof r.text === "string" &&
+                    typeof r.rating === "number"
+                )
+                .map((r) => ({
+                  name: r.name,
+                  rating: Math.max(1, Math.min(5, Math.round(r.rating))),
+                  text: r.text,
+                  date: typeof r.date === "string" ? r.date : "",
+                })),
+            }
           : {}),
         description: typeof it.description === "string" ? it.description : "",
         flavours: Array.isArray(it.flavours)

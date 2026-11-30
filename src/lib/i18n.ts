@@ -183,6 +183,18 @@ const STRINGS: Dict = {
   },
   "product.notFound": { en: "Product not found", ar: "المنتج غير موجود" },
   "product.backToMenu": { en: "Back to menu", ar: "العودة إلى القائمة" },
+  "reviews.title": { en: "Customer reviews", ar: "آراء العملاء" },
+  "reviews.basedOn": { en: "Based on {n} reviews", ar: "بناءً على {n} من الآراء" },
+  "reviews.noReviews": {
+    en: "No reviews yet — be the first to share yours!",
+    ar: "لا توجد آراء بعد — كن أول من يشارك رأيه!",
+  },
+  "reviews.write": { en: "Write a review", ar: "اكتب رأيك" },
+  "reviews.yourName": { en: "Your name", ar: "اسمك" },
+  "reviews.yourReview": { en: "Your review", ar: "رأيك" },
+  "reviews.submit": { en: "Submit review", ar: "أرسل رأيك" },
+  "reviews.thanks": { en: "Thank you! Your review was added.", ar: "شكرًا لك! تمت إضافة رأيك." },
+  "reviews.rate": { en: "Your rating", ar: "تقييمك" },
 
   /* Cart drawer */
   "cart.title": { en: "Your order", ar: "طلبك" },
