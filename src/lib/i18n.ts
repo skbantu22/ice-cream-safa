@@ -62,7 +62,7 @@ const STRINGS: Dict = {
   "nav.visit": { en: "Visit Us", ar: "زورونا" },
   "nav.contact": { en: "Contact", ar: "اتصل بنا" },
   "nav.whatsapp": { en: "WhatsApp", ar: "واتساب" },
-  "nav.adminLogin": { en: "Admin Login", ar: "تسجيل دخول المسؤول" },
+  "nav.adminLogin": { en: "Login", ar: "دخول" },
   "nav.openMenu": { en: "Open menu", ar: "فتح القائمة" },
   "nav.closeMenu": { en: "Close menu", ar: "إغلاق القائمة" },
   "nav.orderWhatsapp": { en: "Order on WhatsApp", ar: "اطلب عبر واتساب" },

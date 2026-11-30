@@ -304,6 +304,9 @@ export default function HomePage() {
             />
           </a>
           <nav className="hidden items-center gap-1 text-[15px] font-medium text-forest md:flex">
+            <a href="#top" className="px-3 py-2 hover:text-gold">
+              {t(lang, "nav.home")}
+            </a>
             <a href="#menu" className="px-3 py-2 hover:text-gold">
               {t(lang, "nav.menu")}
             </a>
