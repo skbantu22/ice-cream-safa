@@ -76,12 +76,12 @@ function ConeLogo({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
       <path d="M24 44 12 22h24L24 44z" fill="#e8c98a" />
-      <path d="M14.5 26.5 24 44l9.5-17.5" fill="none" stroke="#c9972f" strokeWidth="1.6" />
-      <path d="M17 25l14-2M15.5 30.5 31 28M18.5 36l11-1.5" stroke="#c9972f" strokeWidth="1.4" />
-      <circle cx="24" cy="14" r="11" fill="#e4b855" />
+      <path d="M14.5 26.5 24 44l9.5-17.5" fill="none" stroke="#eab308" strokeWidth="1.6" />
+      <path d="M17 25l14-2M15.5 30.5 31 28M18.5 36l11-1.5" stroke="#eab308" strokeWidth="1.4" />
+      <circle cx="24" cy="14" r="11" fill="#ffd94d" />
       <circle cx="19" cy="11" r="3.2" fill="#fbf6ec" />
       <circle cx="29" cy="16" r="2.4" fill="#f3ead7" />
-      <circle cx="24" cy="4.5" r="2.6" fill="#c9972f" />
+      <circle cx="24" cy="4.5" r="2.6" fill="#eab308" />
     </svg>
   );
 }
@@ -498,7 +498,7 @@ export default function HomePage() {
                 aria-pressed={isActive}
                 className={`group flex flex-col items-center bg-cream px-3 py-5 text-center transition duration-300 ${
                   isActive
-                    ? "border-2 border-gold shadow-[0_8px_24px_rgba(14,59,46,0.08)]"
+                    ? "border-2 border-gold shadow-[0_8px_24px_rgba(30,138,74,0.08)]"
                     : "border border-line hover:border-gold"
                 }`}
               >
@@ -586,7 +586,7 @@ export default function HomePage() {
             {visible.map((item) => (
               <article
                 key={item.id}
-                className="group flex cursor-pointer flex-col overflow-hidden border border-line bg-white transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_10px_30px_rgba(14,59,46,0.10)]"
+                className="group flex cursor-pointer flex-col overflow-hidden border border-line bg-white transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_10px_30px_rgba(30,138,74,0.10)]"
                 onClick={() => setSelected(item)}
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-cream-2">
@@ -631,7 +631,7 @@ export default function HomePage() {
                       target="_blank"
                       rel="noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="flex w-full items-center justify-center gap-2 bg-gold px-4 py-3 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(14,59,46,0.18)] transition hover:bg-gold-2 hover:text-forest sm:w-auto sm:flex-1"
+                      className="flex w-full items-center justify-center gap-2 bg-gold px-4 py-3 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(30,138,74,0.18)] transition hover:bg-gold-2 hover:text-forest sm:w-auto sm:flex-1"
                     >
                       <WhatsAppIcon className="h-4 w-4" /> {t(lang, "menu.buyNow")}
                     </a>
@@ -709,7 +709,7 @@ export default function HomePage() {
                 )}
               </div>
             </div>
-            <div className="bg-gradient-to-br from-forest to-forest-2 p-8 text-white shadow-[0_18px_50px_rgba(14,59,46,0.16)] sm:p-10">
+            <div className="bg-gradient-to-br from-forest to-forest-2 p-8 text-white shadow-[0_18px_50px_rgba(30,138,74,0.16)] sm:p-10">
               <h3 className="font-display text-3xl font-bold">{t(lang, "visit.orderAhead")}</h3>
               <div className="mt-7 flex flex-col gap-3">
                 <a
@@ -734,7 +734,7 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <div className="mt-10 overflow-hidden border border-line bg-white p-2 shadow-[0_6px_24px_rgba(14,59,46,0.06)]">
+          <div className="mt-10 overflow-hidden border border-line bg-white p-2 shadow-[0_6px_24px_rgba(30,138,74,0.06)]">
             <iframe
               title={t(lang, "visit.mapTitle")}
               src={`https://www.google.com/maps?q=${shop.mapLat},${shop.mapLon}&z=15&output=embed`}

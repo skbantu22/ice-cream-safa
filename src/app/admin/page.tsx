@@ -876,7 +876,7 @@ export default function AdminPage() {
       </div>
 
       {/* Sticky save bar */}
-      <div className="sticky bottom-0 border-t-2 border-gold bg-white/95 shadow-[0_-4px_16px_rgba(14,59,46,0.12)] backdrop-blur">
+      <div className="sticky bottom-0 border-t-2 border-gold bg-white/95 shadow-[0_-4px_16px_rgba(30,138,74,0.12)] backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
           <p className="text-sm font-bold">
             {dirty ? (

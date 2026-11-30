@@ -81,10 +81,10 @@ export default function CartDrawer({
                 <path d="M24 44 12 22h24L24 44z" fill="#f5c07a" />
                 <path d="M14.5 26.5 24 44l9.5-17.5" fill="none" stroke="#d99a4e" strokeWidth="1.6" />
                 <path d="M17 25l14-2M15.5 30.5 31 28M18.5 36l11-1.5" stroke="#d99a4e" strokeWidth="1.4" />
-                <circle cx="24" cy="14" r="11" fill="#e4b855" />
+                <circle cx="24" cy="14" r="11" fill="#ffd94d" />
                 <circle cx="19" cy="11" r="3.2" fill="#fbf6ec" />
                 <circle cx="29" cy="16" r="2.4" fill="#f3ead7" />
-                <circle cx="24" cy="4.5" r="2.6" fill="#c9972f" />
+                <circle cx="24" cy="4.5" r="2.6" fill="#eab308" />
               </svg>
             </span>
             <p className="font-display text-xl font-bold text-forest">{t(lang, "cart.empty")}</p>
@@ -94,7 +94,7 @@ export default function CartDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="mt-2 bg-gold px-7 py-3 font-display font-extrabold text-white shadow-[0_4px_14px_rgba(14,59,46,0.18)] transition hover:bg-gold-2 hover:text-forest"
+              className="mt-2 bg-gold px-7 py-3 font-display font-extrabold text-white shadow-[0_4px_14px_rgba(30,138,74,0.18)] transition hover:bg-gold-2 hover:text-forest"
             >
               {t(lang, "cart.browse")}
             </button>
@@ -106,7 +106,7 @@ export default function CartDrawer({
                 {lines.map(({ item, qty }) => (
                   <li
                     key={item.id}
-                    className="flex gap-3 border border-line border-s-2 border-s-gold bg-white p-3 shadow-[0_2px_10px_rgba(14,59,46,0.05)]"
+                    className="flex gap-3 border border-line border-s-2 border-s-gold bg-white p-3 shadow-[0_2px_10px_rgba(30,138,74,0.05)]"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -183,7 +183,7 @@ export default function CartDrawer({
                 href={orderUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 flex items-center justify-center gap-2 bg-gold px-4 py-4 font-display text-lg font-extrabold text-white shadow-[0_4px_14px_rgba(14,59,46,0.18)] transition hover:bg-gold-2 hover:text-forest"
+                className="mt-4 flex items-center justify-center gap-2 bg-gold px-4 py-4 font-display text-lg font-extrabold text-white shadow-[0_4px_14px_rgba(30,138,74,0.18)] transition hover:bg-gold-2 hover:text-forest"
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
                   <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.6 7.6 0 0 1-1.4-1.7c-.1-.3 0-.4.1-.5l.4-.4c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z" />
