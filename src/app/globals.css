@@ -29,6 +29,7 @@
 
   --animate-marquee: marquee 28s linear infinite;
   --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise: rise 0.9s both;
   --animate-fade-in: fade-in 0.4s ease both;
   --animate-pop: pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -39,6 +40,11 @@
 }
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Bismillah Hotel hero text rise: 0.9s, up 24px. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes fade-in {
@@ -57,6 +63,15 @@ html {
 body {
   background: #fffdf8;
   color: var(--color-ink);
+}
+
+/* Arabic mode: switch body + display (Playfair) text to Noto Kufi Arabic.
+ * The <html dir> is set by the home page when the language changes. */
+html[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-sans);
+}
+html[dir="rtl"] .font-display {
+  font-family: var(--font-arabic), var(--font-display);
 }
 
 ::selection {

@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Lightbox from "./Lightbox";
-import { formatPrice, waLink, type MenuItem } from "@/lib/content";
+import { buildOrderMessage, formatPrice, waLink, type MenuItem } from "@/lib/content";
+import { flavourLabel, t, type Lang } from "@/lib/i18n";
 
 /* Premium product detail: big 16/9 photo (tap to open the zoom + pan
  * lightbox), category tag, flavours, quantity, add to cart and direct
@@ -37,23 +38,41 @@ function CartIcon({ className }: { className?: string }) {
 
 export default function ProductModal({
   item,
+  lang,
   currency,
   whatsapp,
   shopName,
+  categoryId,
   categoryLabel,
   onAdd,
   onClose,
+  onBackToCategory,
+  onGoHome,
 }: {
   item: MenuItem;
+  lang: Lang;
   currency: string;
   whatsapp: string;
   shopName: string;
+  categoryId: string;
   categoryLabel: string;
   onAdd: (item: MenuItem, qty: number) => void;
   onClose: () => void;
+  onBackToCategory: (categoryId: string) => void;
+  onGoHome: () => void;
 }) {
   const [qty, setQty] = useState(1);
   const [lightbox, setLightbox] = useState(false);
+
+  /* Gallery — every item has 2–3 angle photos (item.photos); when absent
+   * the single main photo is used. Reset the selected photo + quantity
+   * whenever a different item is opened. */
+  const photos = item.photos && item.photos.length > 0 ? item.photos : [item.photo];
+  const [photoIdx, setPhotoIdx] = useState(0);
+  useEffect(() => {
+    setPhotoIdx(0);
+    setQty(1);
+  }, [item.id]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -69,17 +88,20 @@ export default function ProductModal({
 
   const directOrder = waLink(
     whatsapp,
-    `Hello ${shopName}! I would like to order:\n• ${qty} × ${item.name} — ${item.price * qty} ${currency}\nTotal: ${item.price * qty} ${currency}\nThank you!`
+    buildOrderMessage([{ item, qty }], currency, shopName, lang)
   );
 
   return (
     <>
+      {/* The overlay starts below the main header (68px + 1px border) so
+          the navbar — logo, cart, hamburger — stays visible and usable
+          while the details are open; only the page below it is covered. */}
       <div
-        className="fixed inset-0 z-[70] flex items-end justify-center bg-forest-3/85 p-0 animate-fade-in sm:items-center sm:p-6"
+        className="fixed inset-x-0 bottom-0 top-[69px] z-[70] flex items-end justify-center bg-forest-3/85 p-0 animate-fade-in sm:items-center sm:p-6"
         onClick={onClose}
       >
         <div
-          className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto bg-white shadow-2xl animate-pop"
+          className="relative max-h-full w-full max-w-2xl overflow-y-auto bg-white shadow-2xl animate-pop"
           onClick={(e) => e.stopPropagation()}
           role="dialog"
           aria-label={item.name}
@@ -87,8 +109,8 @@ export default function ProductModal({
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center bg-white text-forest shadow-lg transition hover:bg-gold hover:text-white"
-            aria-label="Close"
+            className="absolute end-3 top-3 z-10 flex h-10 w-10 items-center justify-center bg-white text-forest shadow-lg transition hover:bg-gold hover:text-white"
+            aria-label={t(lang, "modal.close")}
           >
             <CloseIcon className="h-5 w-5" />
           </button>
@@ -96,7 +118,7 @@ export default function ProductModal({
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={item.photo}
+              src={photos[photoIdx]}
               alt={item.name}
               onClick={() => setLightbox(true)}
               className="aspect-video w-full cursor-zoom-in object-cover"
@@ -104,19 +126,71 @@ export default function ProductModal({
             <button
               type="button"
               onClick={() => setLightbox(true)}
-              className="absolute bottom-3 right-3 flex items-center gap-1.5 bg-forest/85 px-3 py-2 text-xs font-bold text-white transition hover:bg-forest"
+              className="absolute bottom-3 end-3 flex items-center gap-1.5 bg-forest/85 px-3 py-2 text-xs font-bold text-white transition hover:bg-forest"
             >
-              <ZoomIcon className="h-4 w-4" /> Tap photo to zoom
+              <ZoomIcon className="h-4 w-4" /> {t(lang, "modal.tapZoom")}
             </button>
-            <span className="absolute right-3 top-3 bg-gold px-3 py-1.5 font-display text-base font-extrabold text-white">
-              {formatPrice(item.price, currency)}
-            </span>
-            <span className="absolute left-3 top-3 bg-forest px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
+            <span className="absolute start-3 top-3 bg-forest px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
               {categoryLabel}
             </span>
           </div>
 
+          {/* Gallery thumbnails — tap one to see the product from another
+              angle; the active photo gets a gold ring. */}
+          {photos.length > 1 && (
+            <div className="flex gap-2 bg-white px-4 pt-3 sm:px-6">
+              {photos.map((p, i) => (
+                <button
+                  key={p + i}
+                  type="button"
+                  onClick={() => setPhotoIdx(i)}
+                  aria-label={`View photo ${i + 1} of ${item.name}`}
+                  aria-pressed={i === photoIdx}
+                  className={`relative h-16 w-16 shrink-0 overflow-hidden transition sm:h-20 sm:w-20 ${
+                    i === photoIdx ? "ring-2 ring-gold" : "opacity-70 ring-1 ring-line hover:opacity-100"
+                  }`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p} alt="" className="h-full w-full object-cover" />
+                </button>
+              ))}
+              <span className="ms-1 self-center text-xs font-bold text-mut">
+                {t(lang, "modal.photos", { i: photoIdx + 1, n: photos.length })}
+              </span>
+            </div>
+          )}
+
           <div className="p-6 sm:p-8">
+            {/* Breadcrumb + Back — like a normal e-commerce site: Home ›
+                Category › Item. Back returns to the item's category (menu
+                filtered to it), not to the top of the home page. */}
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <button
+                type="button"
+                onClick={() => onBackToCategory(categoryId)}
+                className="flex items-center gap-1.5 text-sm font-bold text-forest transition hover:text-gold"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true">
+                  <path d="M15 5l-7 7 7 7" />
+                </svg>
+                {t(lang, "modal.backTo", { cat: categoryLabel })}
+              </button>
+              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-forest-soft">
+                <button type="button" onClick={onGoHome} className="transition hover:text-gold">
+                  {t(lang, "modal.home")}
+                </button>
+                <span aria-hidden="true" className="text-gold">{lang === "ar" ? "‹" : "›"}</span>
+                <button
+                  type="button"
+                  onClick={() => onBackToCategory(categoryId)}
+                  className="transition hover:text-gold"
+                >
+                  {categoryLabel}
+                </button>
+                <span aria-hidden="true" className="text-gold">{lang === "ar" ? "‹" : "›"}</span>
+                <span className="text-forest">{item.name}</span>
+              </nav>
+            </div>
             <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-gold">
               {categoryLabel}
             </p>
@@ -128,7 +202,7 @@ export default function ProductModal({
             {item.flavours.length > 0 && (
               <div className="mt-5">
                 <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-forest-soft">
-                  Flavours
+                  {t(lang, "modal.flavours")}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {item.flavours.map((f) => (
@@ -136,7 +210,7 @@ export default function ProductModal({
                       key={f}
                       className="border border-gold-2 bg-white px-3 py-1.5 text-sm font-bold text-gold"
                     >
-                      {f}
+                      {flavourLabel(lang, f)}
                     </span>
                   ))}
                 </div>
@@ -146,10 +220,10 @@ export default function ProductModal({
             <div className="mt-6 flex items-center gap-4 border-t border-line pt-5">
               <div>
                 <p className="font-display text-3xl font-extrabold leading-none text-forest">
-                  {formatPrice(item.price, currency)}
+                  {formatPrice(item.price, currency, lang)}
                 </p>
                 <p className="mt-1 text-xs font-bold text-forest-soft">
-                  Flat price — same as everything on the menu
+                  {t(lang, "modal.flatNote")}
                 </p>
               </div>
             </div>
@@ -160,7 +234,7 @@ export default function ProductModal({
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   className="flex h-12 w-11 items-center justify-center text-xl font-extrabold text-forest transition hover:bg-cream-2"
-                  aria-label="Decrease quantity"
+                  aria-label={t(lang, "modal.decrease")}
                 >
                   −
                 </button>
@@ -169,7 +243,7 @@ export default function ProductModal({
                   type="button"
                   onClick={() => setQty((q) => Math.min(20, q + 1))}
                   className="flex h-12 w-11 items-center justify-center text-xl font-extrabold text-forest transition hover:bg-cream-2"
-                  aria-label="Increase quantity"
+                  aria-label={t(lang, "modal.increase")}
                 >
                   +
                 </button>
@@ -182,7 +256,7 @@ export default function ProductModal({
                 }}
                 className="flex flex-1 items-center justify-center gap-2 bg-gold px-4 py-3.5 font-display text-base font-extrabold text-white transition hover:bg-gold-2 hover:text-forest"
               >
-                <CartIcon className="h-5 w-5" /> Add to cart • {formatPrice(item.price * qty, currency)}
+                <CartIcon className="h-5 w-5" /> {t(lang, "modal.addToCart", { price: formatPrice(item.price * qty, currency, lang) })}
               </button>
             </div>
 
@@ -195,13 +269,13 @@ export default function ProductModal({
               <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
                 <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.6 7.6 0 0 1-1.4-1.7c-.1-.3 0-.4.1-.5l.4-.4c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z" />
               </svg>
-              Order this on WhatsApp
+              {t(lang, "modal.orderWhatsapp")}
             </a>
           </div>
         </div>
       </div>
 
-      {lightbox && <Lightbox src={item.photo} alt={item.name} onClose={() => setLightbox(false)} />}
+      {lightbox && <Lightbox src={photos[photoIdx]} alt={item.name} lang={lang} onClose={() => setLightbox(false)} />}
     </>
   );
 }

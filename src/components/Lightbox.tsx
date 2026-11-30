@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { t, type Lang } from "@/lib/i18n";
 
 /* Fullscreen photo viewer: pinch / scroll to zoom, drag to pan in every
  * direction (up, down, left, right), double-tap to toggle zoom.
@@ -9,10 +10,12 @@ import { useEffect, useRef, useState } from "react";
 export default function Lightbox({
   src,
   alt,
+  lang = "en",
   onClose,
 }: {
   src: string;
   alt: string;
+  lang?: Lang;
   onClose: () => void;
 }) {
   const [scale, setScale] = useState(1);
@@ -141,7 +144,7 @@ export default function Lightbox({
             type="button"
             onClick={() => zoomBy(1 / 1.3)}
             className="flex h-10 w-10 items-center justify-center bg-white/15 text-xl font-bold text-gold-2 hover:bg-white/25"
-            aria-label="Zoom out"
+            aria-label={t(lang, "lightbox.zoomOut")}
           >
             −
           </button>
@@ -150,7 +153,7 @@ export default function Lightbox({
             type="button"
             onClick={() => zoomBy(1.3)}
             className="flex h-10 w-10 items-center justify-center bg-white/15 text-xl font-bold text-gold-2 hover:bg-white/25"
-            aria-label="Zoom in"
+            aria-label={t(lang, "lightbox.zoomIn")}
           >
             +
           </button>
@@ -159,13 +162,13 @@ export default function Lightbox({
             onClick={reset}
             className="bg-white/15 px-3 py-2 text-sm font-bold hover:bg-white/25"
           >
-            Reset
+            {t(lang, "lightbox.reset")}
           </button>
           <button
             type="button"
             onClick={onClose}
             className="flex h-10 w-10 items-center justify-center bg-white/15 text-xl font-bold hover:bg-white/25"
-            aria-label="Close viewer"
+            aria-label={t(lang, "lightbox.close")}
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true">
               <path d="M5 5l14 14M19 5L5 19" />
@@ -197,7 +200,7 @@ export default function Lightbox({
       </div>
 
       <p className="pb-4 text-center text-xs text-white/60">
-        Scroll or pinch to zoom • Drag to move the photo up, down, left and right • Double-tap to zoom in
+        {t(lang, "lightbox.hint")}
       </p>
     </div>
   );

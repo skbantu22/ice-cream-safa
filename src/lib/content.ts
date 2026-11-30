@@ -4,9 +4,13 @@
  * the site never breaks if the file is missing or malformed. The admin panel
  * edits the same file and commits it to GitHub (see /api/admin/save). */
 
+import type { Lang } from "./i18n";
+import { priceText, t } from "./i18n";
+
 export interface Category {
   id: string;
   label: string;
+  image: string;
 }
 
 export interface MenuItem {
@@ -15,6 +19,9 @@ export interface MenuItem {
   category: string;
   price: number;
   photo: string;
+  /** Extra photos shown in the product-details gallery (2–3 angles).
+   * Optional — when absent or empty the gallery falls back to [photo]. */
+  photos?: string[];
   description: string;
   flavours: string[];
 }
@@ -73,32 +80,45 @@ export const DEFAULT_CONTENT: SiteContent = {
     title: "Life is better with Ice Cream",
     subtitle: "Fresh soft-serve, crunchy cones, colourful cups and sharing boxes — every item just 10 SAR.",
     badge: "Makkah • Al Nuzha",
-    photo: "/photos/box-neon-shop.jpg",
+    photo: "/photos/hd-cones.jpg",
   },
   categories: [
-    { id: "cone", label: "Cone" },
-    { id: "chocolate-cone", label: "Chocolate Cone" },
-    { id: "plain-plates", label: "Plain Plates" },
-    { id: "chocolate-plates", label: "Chocolate Plates" },
-    { id: "cups", label: "Cups" },
-    { id: "boxes", label: "Boxes" },
-    { id: "mini", label: "Mini" },
-    { id: "juice", label: "Juice" },
-    { id: "special", label: "Special Menu" },
+    { id: "cone", label: "Cone", image: "/photos/hd-vanilla-cone.jpg" },
+    { id: "chocolate-cone", label: "Chocolate Cone", image: "/photos/hd-choc-cone.jpg" },
+    { id: "plain-plates", label: "Plain Plates", image: "/photos/hd-plates.jpg" },
+    { id: "chocolate-plates", label: "Chocolate Plates", image: "/photos/hd-choc-sundae.jpg" },
+    { id: "cups", label: "Cups", image: "/photos/hd-cups.jpg" },
+    { id: "boxes", label: "Boxes", image: "/photos/hd-box.jpg" },
+    { id: "mini", label: "Mini", image: "/photos/hd-mini.jpg" },
+    { id: "juice", label: "Juice", image: "/photos/hd-juice.jpg" },
+    { id: "special", label: "Special Menu", image: "/photos/hd-special.jpg" },
   ],
   items: [],
 };
 
-/** Photos the admin can pick from (files in public/photos). */
+/** Photos the admin can pick from (files in public/photos). HD stock photos
+ * first; the shop's own photos stay available below them. */
 export const AVAILABLE_PHOTOS: { path: string; label: string }[] = [
-  { path: "/photos/box-neon-shop.jpg", label: "Box — neon shop (hero)" },
-  { path: "/photos/cones-chocolate.jpg", label: "Chocolate cones" },
-  { path: "/photos/box-colorful.jpg", label: "Box — colourful" },
-  { path: "/photos/box-wooden-board.jpg", label: "Box — wooden board" },
-  { path: "/photos/cups.jpg", label: "Cups" },
-  { path: "/photos/plate-chocolate-waffle.jpg", label: "Chocolate waffle bowl" },
-  { path: "/photos/mini-copyright-free.jpg", label: "Mini cups" },
-  { path: "/photos/juice-copyright-free.jpg", label: "Fresh juice" },
+  { path: "/photos/hd-cones.jpg", label: "HD — Colourful sprinkles cones" },
+  { path: "/photos/hd-choc-cone.jpg", label: "HD — Chocolate & strawberry cone" },
+  { path: "/photos/hd-vanilla-cone.jpg", label: "HD — Vanilla soft-serve cone" },
+  { path: "/photos/hd-cups.jpg", label: "HD — Sundae cup with sprinkles" },
+  { path: "/photos/hd-waffle.jpg", label: "HD — Berry sundae & waffle" },
+  { path: "/photos/hd-box.jpg", label: "HD — Four cones, yellow" },
+  { path: "/photos/hd-mini.jpg", label: "HD — Mint & raspberry cone" },
+  { path: "/photos/hd-special.jpg", label: "HD — Triple-scoop sundae" },
+  { path: "/photos/hd-plates.jpg", label: "HD — Waffle bowl plate" },
+  { path: "/photos/hd-berry-cup.jpg", label: "HD — Caramel layered cup" },
+  { path: "/photos/hd-juice.jpg", label: "HD — Mango juice" },
+  { path: "/photos/hd-choc-sundae.jpg", label: "HD — Chocolate sundae & cherry" },
+  { path: "/photos/box-neon-shop.jpg", label: "Shop photo — neon shop (hero)" },
+  { path: "/photos/cones-chocolate.jpg", label: "Shop photo — chocolate cones" },
+  { path: "/photos/box-colorful.jpg", label: "Shop photo — colourful box" },
+  { path: "/photos/box-wooden-board.jpg", label: "Shop photo — wooden board box" },
+  { path: "/photos/cups.jpg", label: "Shop photo — cups" },
+  { path: "/photos/plate-chocolate-waffle.jpg", label: "Shop photo — chocolate waffle bowl" },
+  { path: "/photos/mini-copyright-free.jpg", label: "Shop photo — mini cups" },
+  { path: "/photos/juice-copyright-free.jpg", label: "Shop photo — fresh juice" },
 ];
 
 export function isPlainObject(v: unknown): v is Record<string, unknown> {
@@ -129,7 +149,11 @@ export function mergeContent(partial: unknown): SiteContent {
   if (Array.isArray(partial.categories)) {
     const cats = (partial.categories as unknown[])
       .filter((c): c is Category => isPlainObject(c) && typeof c.id === "string" && typeof c.label === "string")
-      .map((c) => ({ id: c.id, label: c.label }));
+      .map((c) => ({
+        id: c.id,
+        label: c.label,
+        image: typeof c.image === "string" ? c.image : "",
+      }));
     if (cats.length > 0) base.categories = cats;
   }
   if (Array.isArray(partial.items)) {
@@ -149,6 +173,11 @@ export function mergeContent(partial: unknown): SiteContent {
         category: it.category,
         price: typeof it.price === "number" && it.price >= 0 ? it.price : base.flatPrice,
         photo: it.photo,
+        ...(Array.isArray(it.photos)
+          ? {
+              photos: it.photos.filter((p): p is string => typeof p === "string"),
+            }
+          : {}),
         description: typeof it.description === "string" ? it.description : "",
         flavours: Array.isArray(it.flavours)
           ? it.flavours.filter((f): f is string => typeof f === "string")
@@ -171,7 +200,8 @@ export async function fetchContent(): Promise<SiteContent> {
   }
 }
 
-export function formatPrice(price: number, currency: string): string {
+export function formatPrice(price: number, currency: string, lang: Lang = "en"): string {
+  if (lang === "ar") return priceText("ar", price);
   return `${price} ${currency}`;
 }
 
@@ -184,14 +214,19 @@ export interface CartLine {
   qty: number;
 }
 
-export function buildOrderMessage(lines: CartLine[], currency: string, shopName: string): string {
-  const parts = [`Hello ${shopName}! I would like to order:`];
+export function buildOrderMessage(
+  lines: CartLine[],
+  currency: string,
+  shopName: string,
+  lang: Lang = "en"
+): string {
+  const parts = [t(lang, "wa.helloOrder", { shop: shopName })];
   let total = 0;
   for (const { item, qty } of lines) {
     total += item.price * qty;
-    parts.push(`• ${qty} × ${item.name} — ${item.price * qty} ${currency}`);
+    parts.push(`• ${qty} × ${item.name} — ${formatPrice(item.price * qty, currency, lang)}`);
   }
-  parts.push(`Total: ${total} ${currency}`);
-  parts.push("Thank you!");
+  parts.push(t(lang, "wa.total", { price: formatPrice(total, currency, lang) }));
+  parts.push(t(lang, "wa.thanks"));
   return parts.join("\n");
 }
