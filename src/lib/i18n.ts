@@ -56,6 +56,9 @@ type Dict = Record<string, { en: string; ar: string }>;
 const STRINGS: Dict = {
   /* Header / nav */
   "nav.menu": { en: "Menu", ar: "القائمة" },
+  "nav.home": { en: "Home", ar: "الرئيسية" },
+  "nav.cart": { en: "Cart", ar: "السلة" },
+  "nav.login": { en: "Login", ar: "تسجيل الدخول" },
   "nav.visit": { en: "Visit Us", ar: "زورونا" },
   "nav.contact": { en: "Contact", ar: "اتصل بنا" },
   "nav.whatsapp": { en: "WhatsApp", ar: "واتساب" },

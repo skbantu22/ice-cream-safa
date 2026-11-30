@@ -104,6 +104,35 @@ function CartIcon({ className }: { className?: string }) {
   );
 }
 
+function HomeIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 11.5 12 4l9 7.5" />
+      <path d="M5.5 10.5V20h13v-9.5" />
+    </svg>
+  );
+}
+
+function GridIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
+      <rect x="4" y="4" width="7" height="7" />
+      <rect x="13" y="4" width="7" height="7" />
+      <rect x="4" y="13" width="7" height="7" />
+      <rect x="13" y="13" width="7" height="7" />
+    </svg>
+  );
+}
+
+function UserIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
+      <circle cx="12" cy="8" r="3.6" />
+      <path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8" />
+    </svg>
+  );
+}
+
 function HamburgerIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
@@ -260,7 +289,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen pb-16 sm:pb-0">
       {/* Header — clean white, like the Bismillah Hotel reference: official
           logo on the left, cart circle + hamburger on the right. Sticky. */}
       <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
@@ -501,7 +530,7 @@ export default function HomePage() {
               >
                 {c.image ? (
                   <span
-                    className={`relative block h-24 w-24 shrink-0 overflow-hidden rounded-full sm:h-28 sm:w-28 ${
+                    className={`relative block h-28 w-28 shrink-0 overflow-hidden rounded-full sm:h-28 sm:w-28 ${
                       isActive ? "ring-2 ring-gold" : "ring-1 ring-line"
                     }`}
                   >
@@ -512,14 +541,14 @@ export default function HomePage() {
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 to-transparent" />
-                    <span className="absolute inset-x-0 bottom-3 px-1 text-center font-display text-[11px] font-bold leading-[1.15] text-white drop-shadow line-clamp-2 sm:bottom-3.5 sm:text-xs">
+                    <span className="absolute inset-x-2 bottom-3 text-center font-display text-[11px] font-bold leading-[1.15] text-white drop-shadow line-clamp-2 sm:bottom-3.5 sm:text-xs">
                       {c.label}
                     </span>
                   </span>
                 ) : (
-                  <span className="relative grid h-24 w-24 shrink-0 place-items-center rounded-full bg-forest ring-1 ring-line sm:h-28 sm:w-28">
+                  <span className="relative grid h-28 w-28 shrink-0 place-items-center rounded-full bg-forest ring-1 ring-line sm:h-28 sm:w-28">
                     <ConeLogo className="h-12 w-12" />
-                    <span className="absolute inset-x-0 bottom-3 px-1 text-center font-display text-[11px] font-bold leading-[1.15] text-white line-clamp-2 sm:bottom-3.5 sm:text-xs">
+                    <span className="absolute inset-x-2 bottom-3 text-center font-display text-[11px] font-bold leading-[1.15] text-white line-clamp-2 sm:bottom-3.5 sm:text-xs">
                       {c.label}
                     </span>
                   </span>
@@ -599,20 +628,9 @@ export default function HomePage() {
                   <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-gold">
                     {catLabel.get(item.category) ?? item.category}
                   </p>
-                  <h3 className="mt-1 min-h-[2.75em] font-display text-lg font-bold leading-snug text-forest sm:text-[22px]">
+                  <h3 className="mt-1 truncate font-display text-lg font-bold leading-snug text-forest sm:text-[22px]">
                     {item.name}
                   </h3>
-                  <p className="mt-1.5 line-clamp-2 min-h-[3.25em] text-sm leading-relaxed text-mut">{item.description}</p>
-                  <div className="mt-3 flex min-h-[28px] flex-wrap gap-1.5">
-                    {item.flavours.map((f) => (
-                      <span
-                        key={f}
-                        className="bg-cream-2 px-2.5 py-1 text-xs font-semibold text-forest-2"
-                      >
-                        {flavourLabel(lang, f)}
-                      </span>
-                    ))}
-                  </div>
                   <div className="mt-auto flex items-baseline gap-2 border-t border-line pt-4">
                     <span className="font-display text-xl font-bold text-forest">
                       {formatPrice(item.price, content.currency, lang)}
@@ -844,28 +862,54 @@ export default function HomePage() {
         target="_blank"
         rel="noreferrer"
         aria-label={t(lang, "float.chat")}
-        className={`fixed end-5 z-[100] flex h-14 w-14 items-center justify-center bg-whatsapp text-white shadow-xl transition hover:brightness-110 ${
-          cartCount > 0 && !cartOpen ? "bottom-24" : "bottom-5"
-        }`}
+        className="fixed end-5 bottom-20 z-[100] flex h-14 w-14 items-center justify-center bg-whatsapp text-white shadow-xl transition hover:brightness-110 sm:bottom-5"
       >
         <WhatsAppIcon className="h-7 w-7" />
       </a>
 
-      {/* Floating cart bar on mobile when items exist */}
-      {cartCount > 0 && !cartOpen && (
-        <button
-          type="button"
-          onClick={() => setCartOpen(true)}
-          className="fixed inset-x-4 bottom-5 z-40 flex items-center justify-between bg-forest px-5 py-3.5 font-display font-bold text-white shadow-2xl sm:hidden"
-        >
-          <span className="flex items-center gap-2">
-            <CartIcon className="h-5 w-5" /> {itemCountText(lang, cartCount)}
-          </span>
-          <span>
-            {t(lang, "float.viewOrder", { price: formatPrice(cartTotal, content.currency, lang) })}
-          </span>
-        </button>
-      )}
+      {/* Bottom nav on mobile — Ghorer Bazar style, 4 items: Home, Menu,
+          Cart (with count badge), Login. Replaces the old floating cart bar. */}
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white shadow-[0_-4px_16px_rgba(30,138,74,0.10)] sm:hidden" aria-label="Bottom navigation">
+        <div className="grid grid-cols-4">
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="relative flex flex-col items-center gap-0.5 py-2 text-forest"
+          >
+            <span className="absolute inset-x-6 top-0 h-[3px] bg-gold" />
+            <HomeIcon className="h-6 w-6" />
+            <span className="text-[11px] font-bold leading-none">{t(lang, "nav.home")}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })}
+            className="flex flex-col items-center gap-0.5 py-2 text-mut"
+          >
+            <GridIcon className="h-6 w-6" />
+            <span className="text-[11px] font-bold leading-none">{t(lang, "nav.menu")}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setCartOpen(true)}
+            className="relative flex flex-col items-center gap-0.5 py-2 text-mut"
+            aria-label={t(lang, "nav.cart")}
+          >
+            <span className="relative">
+              <CartIcon className="h-6 w-6" />
+              {cartCount > 0 && (
+                <span className="absolute -end-2 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 text-[10px] font-extrabold text-white">
+                  {cartCount}
+                </span>
+              )}
+            </span>
+            <span className="text-[11px] font-bold leading-none">{t(lang, "nav.cart")}</span>
+          </button>
+          <a href="/admin" className="flex flex-col items-center gap-0.5 py-2 text-mut">
+            <UserIcon className="h-6 w-6" />
+            <span className="text-[11px] font-bold leading-none">{t(lang, "nav.login")}</span>
+          </a>
+        </div>
+      </nav>
 
       {/* Toast */}
       {toast && (
