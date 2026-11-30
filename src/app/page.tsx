@@ -502,14 +502,14 @@ export default function HomePage() {
           (never overlaid — the circle's curved edge clipped long names
           on mobile). The active card gets a gold border and a gold ring.
           Clicking one filters the menu below. */}
-      <section className="mx-auto w-[min(1200px,100%-32px)] pb-12 pt-6 sm:pb-14 sm:pt-8">
+      <section className="mx-auto w-[min(1200px,100%-32px)] pb-10 pt-4 sm:pb-12 sm:pt-6">
         <div className="text-center">
           <h2 className="font-display text-3xl font-bold text-forest sm:text-4xl">
             {t(lang, "cat.heading")}
           </h2>
           <span className="mx-auto mt-3 block h-[3px] w-12 bg-gold" />
         </div>
-        <div className="mt-9 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+        <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
           {categories.map((c) => {
             const isActive = activeCat === c.id;
             return (
@@ -555,7 +555,7 @@ export default function HomePage() {
       </section>
 
       {/* Menu */}
-      <section id="menu" className="scroll-mt-24 bg-cream pb-16 pt-8 sm:pt-10">
+      <section id="menu" className="scroll-mt-24 bg-cream pb-16 pt-6 sm:pt-8">
         <div className="mx-auto w-[min(1200px,100%-32px)]">
         <div className="text-center">
           <span className="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-gold">
