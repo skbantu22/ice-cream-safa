@@ -176,6 +176,13 @@ const STRINGS: Dict = {
   "modal.viewPhoto": { en: "View photo {i} of {name}", ar: "عرض الصورة {i} من {name}" },
   "modal.decrease": { en: "Decrease quantity", ar: "تقليل الكمية" },
   "modal.increase": { en: "Increase quantity", ar: "زيادة الكمية" },
+  "product.related": { en: "Related products", ar: "منتجات مشابهة" },
+  "product.relatedSub": {
+    en: "More from the same category",
+    ar: "المزيد من نفس الفئة",
+  },
+  "product.notFound": { en: "Product not found", ar: "المنتج غير موجود" },
+  "product.backToMenu": { en: "Back to menu", ar: "العودة إلى القائمة" },
 
   /* Cart drawer */
   "cart.title": { en: "Your order", ar: "طلبك" },

@@ -14,13 +14,14 @@ import {
   LANG_KEY,
   catLabelFor,
   flavourLabel,
-  itemCountText,
-  itemNameFor,
   t,
   type Lang,
 } from "@/lib/i18n";
-import ProductModal from "@/components/ProductModal";
 import CartDrawer from "@/components/CartDrawer";
+import ProductCard from "@/components/ProductCard";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import { CartIcon, GridIcon, HomeIcon, PhoneIcon, PinIcon, UserIcon, WhatsAppIcon } from "@/components/icons";
 
 const CART_KEY = "safa-cart-v1";
 const STRIP = ["Vanilla", "Strawberry", "Mango", "Chocolate", "Blueberry", "Oreo", "Nutella", "Rose"];
@@ -87,86 +88,11 @@ function ConeLogo({ className }: { className?: string }) {
   );
 }
 
-function WhatsAppIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
-      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.6 7.6 0 0 1-1.4-1.7c-.1-.3 0-.4.1-.5l.4-.4c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z" />
-    </svg>
-  );
-}
-
-function CartIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
-      <path d="M3 4h2.5l2.2 11.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 8H6" />
-      <circle cx="10" cy="20.5" r="1.4" fill="currentColor" stroke="none" />
-      <circle cx="17.5" cy="20.5" r="1.4" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function HomeIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 11.5 12 4l9 7.5" />
-      <path d="M5.5 10.5V20h13v-9.5" />
-    </svg>
-  );
-}
-
-function GridIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
-      <rect x="4" y="4" width="7" height="7" />
-      <rect x="13" y="4" width="7" height="7" />
-      <rect x="4" y="13" width="7" height="7" />
-      <rect x="13" y="13" width="7" height="7" />
-    </svg>
-  );
-}
-
-function UserIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
-      <circle cx="12" cy="8" r="3.6" />
-      <path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8" />
-    </svg>
-  );
-}
-
-function HamburgerIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg>
-  );
-}
-
-function PhoneIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
-      <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
-    </svg>
-  );
-}
-
-function PinIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
-      <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" />
-      <circle cx="12" cy="10" r="2.5" />
-    </svg>
-  );
-}
-
 export default function HomePage() {
   const [content, setContent] = useState<SiteContent>(DEFAULT_CONTENT);
   const [activeCat, setActiveCat] = useState<string>("all");
   const [cart, setCart] = useState<Record<string, number>>({});
   const [cartOpen, setCartOpen] = useState(false);
-  const [selected, setSelected] = useState<MenuItem | null>(null);
-  const [toast, setToast] = useState<string>("");
-  const [menuOpen, setMenuOpen] = useState(false);
   /* Language — English default, Arabic (Saudi) on toggle. Persisted in
    * localStorage; Arabic switches the whole page to RTL + Arabic font. */
   const [lang, setLang] = useState<Lang>("en");
@@ -195,6 +121,10 @@ export default function HomePage() {
       if (saved) setCart(JSON.parse(saved) as Record<string, number>);
       const savedLang = localStorage.getItem(LANG_KEY);
       if (savedLang === "ar" || savedLang === "en") setLang(savedLang);
+      /* Deep link from a product page breadcrumb: /?cat=<category-id>
+       * opens the menu filtered to that category. */
+      const cat = new URLSearchParams(window.location.search).get("cat");
+      if (cat) setActiveCat(cat);
     } catch {
       /* ignore */
     }
@@ -270,16 +200,6 @@ export default function HomePage() {
     [content.hero, lang]
   );
 
-  const showToast = (msg: string) => {
-    setToast(msg);
-    window.setTimeout(() => setToast(""), 2200);
-  };
-
-  const addToCart = (item: MenuItem, qty: number) => {
-    setCart((c) => ({ ...c, [item.id]: Math.min(20, (c[item.id] ?? 0) + qty) }));
-    showToast(t(lang, "toast.added", { name: itemNameFor(lang, item.id, item.name), price: formatPrice(item.price * qty, content.currency, lang) }));
-  };
-
   const setQty = (itemId: string, qty: number) => {
     setCart((c) => {
       const next = { ...c };
@@ -291,122 +211,14 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen pb-16 sm:pb-0">
-      {/* Header — clean white, like the Bismillah Hotel reference: official
-          logo on the left, cart circle + hamburger on the right. Sticky. */}
-      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-        <div className="mx-auto flex w-[min(1200px,100%-32px)] items-center justify-between gap-4 py-2.5">
-          <a href="#top" className="flex items-center gap-2.5">
-            {/* Official logo — circular, used as-is. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/safa-logo.jpg"
-              alt="Ice Cream Safa — Sweet Moments, Happy Hearts"
-              className="h-12 w-12 shrink-0 rounded-full object-cover"
-            />
-          </a>
-          <nav className="hidden items-center gap-1 text-[15px] font-medium text-forest md:flex">
-            <a href="#top" className="px-3 py-2 hover:text-gold">
-              {t(lang, "nav.home")}
-            </a>
-            <a href="#menu" className="px-3 py-2 hover:text-gold">
-              {t(lang, "nav.menu")}
-            </a>
-            <a href="#visit" className="px-3 py-2 hover:text-gold">
-              {t(lang, "nav.visit")}
-            </a>
-            <a href={`tel:${shop.phone}`} className="px-3 py-2 hover:text-gold">
-              {t(lang, "nav.contact")}
-            </a>
-          </nav>
-          <div className="flex items-center gap-2.5">
-            {/* Language toggle — EN | عربي, visible on desktop and mobile. */}
-            <div
-              className="flex shrink-0 items-center overflow-hidden border-[1.5px] border-forest text-xs font-bold"
-              role="group"
-              aria-label="Language / اللغة"
-            >
-              <button
-                type="button"
-                onClick={() => setLang("en")}
-                aria-pressed={lang === "en"}
-                className={`px-2.5 py-2 transition ${
-                  lang === "en" ? "bg-forest text-white" : "text-forest hover:bg-cream-2"
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang("ar")}
-                aria-pressed={lang === "ar"}
-                className={`px-2.5 py-2 transition ${
-                  lang === "ar" ? "bg-forest text-white" : "text-forest hover:bg-cream-2"
-                }`}
-              >
-                عربي
-              </button>
-            </div>
-            <a
-              href={waLink(shop.whatsapp, t(lang, "wa.helloShort", { shop: shop.name }))}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden items-center gap-2 bg-whatsapp px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 sm:flex"
-            >
-              <WhatsAppIcon className="h-4 w-4" /> {t(lang, "nav.whatsapp")}
-            </a>
-            <a
-              href="/admin"
-              className="hidden items-center gap-2 px-3 py-2.5 text-sm font-semibold text-forest transition hover:text-gold sm:flex"
-            >
-              {t(lang, "nav.adminLogin")}
-            </a>
-            <button
-              type="button"
-              onClick={() => setCartOpen(true)}
-              className="relative grid h-11 w-11 place-items-center rounded-full bg-cream-2 text-forest transition hover:bg-gold-2 hover:text-white"
-              aria-label={t(lang, "cart.open", { n: itemCountText(lang, cartCount) })}
-            >
-              <CartIcon className="h-5 w-5" />
-              <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[11px] font-bold text-white">
-                {cartCount}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setMenuOpen((o) => !o)}
-              className="grid h-11 w-11 place-items-center text-forest transition hover:text-gold md:hidden"
-              aria-label={menuOpen ? t(lang, "nav.closeMenu") : t(lang, "nav.openMenu")}
-              aria-expanded={menuOpen}
-            >
-              <HamburgerIcon className="h-6 w-6" />
-            </button>
-          </div>
-        </div>
-        {menuOpen && (
-          <nav className="border-t border-line bg-white px-4 py-2 md:hidden">
-            <a href="#menu" onClick={() => setMenuOpen(false)} className="block py-2.5 font-display text-lg font-bold text-forest">
-              {t(lang, "nav.menu")}
-            </a>
-            <a href="#visit" onClick={() => setMenuOpen(false)} className="block border-t border-line py-2.5 font-display text-lg font-bold text-forest">
-              {t(lang, "nav.visit")}
-            </a>
-            <a href={`tel:${shop.phone}`} onClick={() => setMenuOpen(false)} className="block border-t border-line py-2.5 font-display text-lg font-bold text-forest">
-              {t(lang, "nav.contact")} · {shop.phoneDisplay}
-            </a>
-            <a href="/admin" onClick={() => setMenuOpen(false)} className="block border-t border-line py-2.5 font-display text-lg font-bold text-forest">
-              {t(lang, "nav.adminLogin")}
-            </a>
-            <a
-              href={waLink(shop.whatsapp, t(lang, "wa.helloShort", { shop: shop.name }))}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-1 flex items-center justify-center gap-2 bg-whatsapp px-4 py-3 text-sm font-semibold text-white"
-            >
-              <WhatsAppIcon className="h-4 w-4" /> {t(lang, "nav.orderWhatsapp")}
-            </a>
-          </nav>
-        )}
-      </header>
+      <SiteHeader
+        lang={lang}
+        setLang={setLang}
+        cartCount={cartCount}
+        onCartOpen={() => setCartOpen(true)}
+        shop={shop}
+      />
+
 
       {/* Hero slider — Bismillah Hotel reference style: full-width photo
           fills the hero, serif heading + short subtitle + gold pill
@@ -609,59 +421,15 @@ export default function HomePage() {
         ) : (
           <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {visible.map((item) => (
-              <article
+              <ProductCard
                 key={item.id}
-                className="group flex cursor-pointer flex-col overflow-hidden border border-line bg-white transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_10px_30px_rgba(30,138,74,0.10)]"
-                onClick={() => setSelected(item)}
-              >
-                <div className="relative aspect-square overflow-hidden bg-cream-2">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.photo}
-                    alt={item.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-4 sm:p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-gold">
-                    {catLabel.get(item.category) ?? item.category}
-                  </p>
-                  <h3 className="mt-1 truncate font-display text-lg font-bold leading-snug text-forest sm:text-[22px]">
-                    {itemNameFor(lang, item.id, item.name)}
-                  </h3>
-                  <div className="mt-auto flex items-baseline gap-2 border-t border-line pt-4">
-                    <span className="font-display text-xl font-bold text-gold">
-                      {formatPrice(item.price, content.currency, lang)}
-                    </span>
-                    <span className="text-xs font-medium text-mut">{t(lang, "menu.flatPrice")}</span>
-                  </div>
-                  <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
-                    <a
-                      href={waLink(
-                        shop.whatsapp,
-                        `${t(lang, "wa.helloOrder", { shop: shop.name })}\n• 1 × ${itemNameFor(lang, item.id, item.name)} — ${formatPrice(item.price, content.currency, lang)}\n${t(lang, "wa.total", { price: formatPrice(item.price, content.currency, lang) })}\n${t(lang, "wa.thanks")}`
-                      )}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="flex w-full items-center justify-center gap-2 bg-gold px-4 py-3 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(30,138,74,0.18)] transition hover:bg-gold-2 hover:text-forest sm:w-auto sm:flex-1"
-                    >
-                      <WhatsAppIcon className="h-4 w-4" /> {t(lang, "menu.buyNow")}
-                    </a>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelected(item);
-                      }}
-                      className="w-full border-[1.5px] border-forest px-4 py-[11px] text-sm font-semibold text-forest transition hover:bg-forest hover:text-white sm:w-auto"
-                    >
-                      {t(lang, "menu.details")}
-                    </button>
-                  </div>
-                </div>
-              </article>
+                item={item}
+                lang={lang}
+                currency={content.currency}
+                categoryLabel={catLabel.get(item.category) ?? item.category}
+                whatsapp={shop.whatsapp}
+                shopName={shop.name}
+              />
             ))}
           </div>
         )}
@@ -761,96 +529,14 @@ export default function HomePage() {
       </section>
 
       {/* Footer — darkest green (Bismillah style) */}
-      <footer className="bg-forest-3 text-[#cfc6ad]">
-        <div className="mx-auto grid w-[min(1200px,100%-32px)] gap-9 py-14 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <div className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/safa-logo.jpg"
-                alt="Ice Cream Safa"
-                className="h-12 w-12 shrink-0 rounded-full bg-white object-cover p-0.5 ring-2 ring-gold-2"
-              />
-              <span>
-                <span className="block font-display text-xl font-bold text-white">Ice Cream Safa</span>
-                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-2">
-                  Makkah · Al Nuzha
-                </span>
-              </span>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed">
-              {lang === "ar" ? t(lang, "footer.tagline") : shop.tagline}
-            </p>
-            <p className="mt-4 text-sm font-semibold text-white">
-              {t(lang, "footer.everyItem", { price: formatPrice(content.flatPrice, content.currency, lang) })} ·{" "}
-              <a href={`tel:${shop.phone}`} className="text-gold-2 hover:text-white">
-                {shop.phoneDisplay}
-              </a>
-            </p>
-          </div>
-          <div>
-            <h4 className="font-sans text-[13px] font-semibold uppercase tracking-[0.12em] text-white">
-              {t(lang, "footer.menu")}
-            </h4>
-            <ul className="mt-3 space-y-2 text-sm">
-              {categories.slice(0, 5).map((c) => (
-                <li key={c.id}>
-                  <a href="#menu" className="hover:text-gold-2">
-                    {catLabel.get(c.id) ?? c.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-sans text-[13px] font-semibold uppercase tracking-[0.12em] text-white">
-              {t(lang, "footer.visit")}
-            </h4>
-            <p className="mt-3 text-sm leading-relaxed">{shop.addressEn}</p>
-            <p className="mt-1 text-sm" dir="rtl">
-              {shop.addressAr}
-            </p>
-          </div>
-          <div>
-            <h4 className="font-sans text-[13px] font-semibold uppercase tracking-[0.12em] text-white">
-              {t(lang, "footer.quick")}
-            </h4>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <a href="#menu" className="hover:text-gold-2">
-                  {t(lang, "footer.menu")}
-                </a>
-              </li>
-              <li>
-                <a href="#visit" className="hover:text-gold-2">
-                  {t(lang, "footer.visit")}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={waLink(shop.whatsapp, t(lang, "wa.helloShort", { shop: shop.name }))}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-gold-2"
-                >
-                  {t(lang, "nav.orderWhatsapp")}
-                </a>
-              </li>
-              <li>
-                <a href="/admin" className="text-[#a79d84] hover:text-gold-2">
-                  {t(lang, "footer.admin")}
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div className="border-t border-white/10 py-4 text-center text-[13px] text-[#a79d84]">
-          {t(lang, "footer.copy", {
-            year: new Date().getFullYear(),
-            price: formatPrice(content.flatPrice, content.currency, lang),
-          })}
-        </div>
-      </footer>
+      <SiteFooter
+        lang={lang}
+        shop={shop}
+        categories={categories}
+        catLabel={catLabel}
+        flatPrice={content.flatPrice}
+        currency={content.currency}
+      />
 
       {/* Floating WhatsApp button — above everything (z-100: over the
           header, the product modal and the cart drawer). Shifts up on
@@ -909,38 +595,6 @@ export default function HomePage() {
           </a>
         </div>
       </nav>
-
-      {/* Toast */}
-      {toast && (
-        <div className="fixed bottom-24 left-1/2 z-[85] -translate-x-1/2 animate-pop bg-forest px-5 py-2.5 text-sm font-semibold text-white shadow-xl sm:bottom-6">
-          {toast}
-        </div>
-      )}
-
-      {selected && (
-        <ProductModal
-          item={selected}
-          lang={lang}
-          currency={content.currency}
-          whatsapp={shop.whatsapp}
-          shopName={shop.name}
-          categoryId={selected.category}
-          categoryLabel={catLabel.get(selected.category) ?? selected.category}
-          onAdd={addToCart}
-          onClose={() => setSelected(null)}
-          onBackToCategory={(cat) => {
-            setSelected(null);
-            setActiveCat(cat);
-            window.setTimeout(() => {
-              document.getElementById("menu")?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }, 60);
-          }}
-          onGoHome={() => {
-            setSelected(null);
-            window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 60);
-          }}
-        />
-      )}
 
       {cartOpen && (
         <CartDrawer
