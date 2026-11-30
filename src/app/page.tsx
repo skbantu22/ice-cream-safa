@@ -345,7 +345,7 @@ export default function HomePage() {
               >
                 {c.image ? (
                   <span
-                    className={`relative block h-36 w-36 shrink-0 overflow-hidden rounded-full sm:h-40 sm:w-40 ${
+                    className={`relative block h-28 w-28 shrink-0 overflow-hidden rounded-full sm:h-40 sm:w-40 ${
                       isActive ? "ring-2 ring-gold" : "ring-1 ring-line"
                     }`}
                   >
@@ -357,7 +357,7 @@ export default function HomePage() {
                     />
                   </span>
                 ) : (
-                  <span className="relative grid h-36 w-36 shrink-0 place-items-center rounded-full bg-forest ring-1 ring-line sm:h-40 sm:w-40">
+                  <span className="relative grid h-28 w-28 shrink-0 place-items-center rounded-full bg-forest ring-1 ring-line sm:h-40 sm:w-40">
                     <ConeLogo className="h-16 w-16" />
                   </span>
                 )}
