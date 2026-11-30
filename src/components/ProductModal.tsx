@@ -217,8 +217,9 @@ export default function ProductModal({
           <div className="p-6 sm:p-8">
             {/* Breadcrumb + Back — like a normal e-commerce site: Home ›
                 Category › Item. Back returns to the item's category (menu
-                filtered to it), not to the top of the home page. */}
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                filtered to it), not to the top of the home page. Sticky so it
+                stays at the top while scrolling the details. */}
+            <div className="sticky top-0 z-10 -mx-6 -mt-6 mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line bg-white px-6 py-3 sm:-mx-8 sm:-mt-8 sm:px-8">
               <button
                 type="button"
                 onClick={() => onBackToCategory(categoryId)}
@@ -287,16 +288,16 @@ export default function ProductModal({
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  className="flex h-12 w-11 items-center justify-center text-xl font-extrabold text-forest transition hover:bg-cream-2"
+                  className="flex h-11 w-10 items-center justify-center text-xl font-extrabold text-forest transition hover:bg-cream-2"
                   aria-label={t(lang, "modal.decrease")}
                 >
                   −
                 </button>
-                <span className="w-10 text-center font-display text-lg font-extrabold text-forest">{qty}</span>
+                <span className="w-9 text-center font-display text-base font-extrabold text-forest">{qty}</span>
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.min(20, q + 1))}
-                  className="flex h-12 w-11 items-center justify-center text-xl font-extrabold text-forest transition hover:bg-cream-2"
+                  className="flex h-11 w-10 items-center justify-center text-xl font-extrabold text-forest transition hover:bg-cream-2"
                   aria-label={t(lang, "modal.increase")}
                 >
                   +
@@ -308,9 +309,9 @@ export default function ProductModal({
                   onAdd(item, qty);
                   onClose();
                 }}
-                className="flex flex-1 items-center justify-center gap-2 bg-gold px-4 py-3.5 font-display text-base font-extrabold text-white transition hover:bg-gold-2 hover:text-forest"
+                className="flex flex-1 items-center justify-center gap-2 bg-gold px-4 py-3 font-display text-sm font-extrabold text-white transition hover:bg-gold-2 hover:text-forest"
               >
-                <CartIcon className="h-5 w-5" /> {t(lang, "modal.addToCart", { price: formatPrice(item.price * qty, currency, lang) })}
+                <CartIcon className="h-4 w-4" /> {t(lang, "modal.addToCart", { price: formatPrice(item.price * qty, currency, lang) })}
               </button>
             </div>
 
@@ -318,9 +319,9 @@ export default function ProductModal({
               href={directOrder}
               target="_blank"
               rel="noreferrer"
-              className="mt-3 flex items-center justify-center gap-2 bg-whatsapp px-4 py-3.5 font-display text-base font-extrabold text-white transition hover:brightness-110"
+              className="mt-3 flex items-center justify-center gap-2 bg-whatsapp px-4 py-3 font-display text-sm font-extrabold text-white transition hover:brightness-110"
             >
-              <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+              <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
                 <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.6 7.6 0 0 1-1.4-1.7c-.1-.3 0-.4.1-.5l.4-.4c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z" />
               </svg>
               {t(lang, "modal.orderWhatsapp")}
