@@ -480,9 +480,6 @@ export default function HomePage() {
             {t(lang, "cat.heading")}
           </h2>
           <span className="mx-auto mt-3 block h-[3px] w-12 bg-gold" />
-          <p className="mx-auto mt-4 max-w-xl text-[15px] text-mut">
-            {t(lang, "cat.sub", { price: formatPrice(content.flatPrice, content.currency, lang) })}
-          </p>
         </div>
         <div className="mt-9 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
           {categories.map((c) => {
@@ -496,7 +493,7 @@ export default function HomePage() {
                   document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" });
                 }}
                 aria-pressed={isActive}
-                className={`group flex flex-col items-center bg-cream px-3 py-5 text-center transition duration-300 ${
+                className={`group flex flex-col items-center rounded-none bg-cream px-3 py-5 text-center transition duration-300 ${
                   isActive
                     ? "border-2 border-gold shadow-[0_8px_24px_rgba(30,138,74,0.08)]"
                     : "border border-line hover:border-gold"
@@ -515,14 +512,14 @@ export default function HomePage() {
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 to-transparent" />
-                    <span className="absolute inset-x-0 bottom-1.5 px-1.5 text-center font-display text-[13px] font-bold leading-tight text-white drop-shadow sm:bottom-2 sm:text-sm">
+                    <span className="absolute inset-x-0 bottom-3 px-1 text-center font-display text-[11px] font-bold leading-[1.15] text-white drop-shadow line-clamp-2 sm:bottom-3.5 sm:text-xs">
                       {c.label}
                     </span>
                   </span>
                 ) : (
                   <span className="relative grid h-24 w-24 shrink-0 place-items-center rounded-full bg-forest ring-1 ring-line sm:h-28 sm:w-28">
                     <ConeLogo className="h-12 w-12" />
-                    <span className="absolute inset-x-0 bottom-1.5 px-1.5 text-center font-display text-[13px] font-bold leading-tight text-white sm:bottom-2 sm:text-sm">
+                    <span className="absolute inset-x-0 bottom-3 px-1 text-center font-display text-[11px] font-bold leading-[1.15] text-white line-clamp-2 sm:bottom-3.5 sm:text-xs">
                       {c.label}
                     </span>
                   </span>

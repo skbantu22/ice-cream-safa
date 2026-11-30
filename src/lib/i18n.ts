@@ -70,10 +70,6 @@ const STRINGS: Dict = {
 
   /* Categories section */
   "cat.heading": { en: "Our Menu Categories", ar: "فئات قائمتنا" },
-  "cat.sub": {
-    en: "From crunchy cones to fresh juice — every item just {price}.",
-    ar: "من الكون المقرمش إلى العصير الطازج — كل صنف بسعر {price} فقط.",
-  },
 
   /* Menu section */
   "menu.eyebrow": { en: "Our menu", ar: "قائمتنا" },
