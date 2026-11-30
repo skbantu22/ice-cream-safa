@@ -194,10 +194,6 @@ export default function AdminPage() {
           >
             Sign in
           </button>
-          <p className="mt-4 text-xs leading-relaxed text-mut">
-            Default password is <strong>admin123</strong> — change it in the Vercel environment
-            variables (ADMIN_PASSWORD) on first login.
-          </p>
           <a href="/" className="mt-2 block text-center text-sm font-bold text-gold">
             ← Back to the website
           </a>
