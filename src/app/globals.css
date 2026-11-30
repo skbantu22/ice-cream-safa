@@ -1,37 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Baloo 2", "Archivo", ui-rounded, system-ui, sans-serif;
-  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Ice Cream Safa — deep cocoa + hot pink + warm cream + gold (preview v2) */
-  --color-cocoa: #2b1a22;
-  --color-cocoa-2: #3b2231;
-  --color-cocoa-3: #1d1016;
-  --color-cocoa-soft: #6d4a5d;
+  /* Ice Cream Safa — Bismillah Hotel style:
+   * deep green + gold + warm cream. Sharp 2px corners throughout. */
+  --color-forest: #0e3b2e;
+  --color-forest-2: #14523f;
+  --color-forest-3: #0a2b21;
+  --color-forest-soft: #3d5a4e;
 
-  --color-candy-50: #fff0f6;
-  --color-candy-100: #ffd6e7;
-  --color-candy-200: #ffb1d2;
-  --color-candy-300: #ff8abd;
-  --color-candy-400: #ff5c9d;
-  --color-candy-500: #f73d88;
-  --color-candy-600: #e0226f;
-  --color-candy-700: #bd1759;
+  --color-gold: #c9972f;
+  --color-gold-2: #e4b855;
 
-  --color-mint-50: #eefcf4;
-  --color-mint-100: #c9f5e3;
-  --color-mint-200: #96eac8;
-  --color-mint-300: #5fdcae;
-  --color-mint-400: #34c795;
-  --color-mint-500: #1da87c;
-  --color-mint-600: #128765;
+  --color-cream: #fbf6ec;
+  --color-cream-2: #f3ead7;
+  --color-cream-3: #efe6d2;
+  --color-line: #e6dcc6;
 
-  --color-cream: #fdf6ee;
-  --color-cream-2: #f7ead9;
-  --color-gold: #f5a623;
+  --color-ink: #1d1b16;
+  --color-mut: #6f6a5d;
 
-  --color-whatsapp: #25d366;
+  --color-whatsapp: #1fa855;
 
   /* Sharp corners everywhere — 2px, the house style. */
   --radius-sm: 2px;
@@ -64,8 +55,13 @@ html {
 }
 
 body {
-  background: var(--color-cream);
-  color: var(--color-cocoa);
+  background: #fffdf8;
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-gold-2);
+  color: var(--color-forest);
 }
 
 .no-scrollbar::-webkit-scrollbar {

@@ -140,7 +140,7 @@ export default function Lightbox({
           <button
             type="button"
             onClick={() => zoomBy(1 / 1.3)}
-            className="flex h-10 w-10 items-center justify-center bg-white/15 text-xl font-bold hover:bg-white/25"
+            className="flex h-10 w-10 items-center justify-center bg-white/15 text-xl font-bold text-gold-2 hover:bg-white/25"
             aria-label="Zoom out"
           >
             −
@@ -149,7 +149,7 @@ export default function Lightbox({
           <button
             type="button"
             onClick={() => zoomBy(1.3)}
-            className="flex h-10 w-10 items-center justify-center bg-white/15 text-xl font-bold hover:bg-white/25"
+            className="flex h-10 w-10 items-center justify-center bg-white/15 text-xl font-bold text-gold-2 hover:bg-white/25"
             aria-label="Zoom in"
           >
             +

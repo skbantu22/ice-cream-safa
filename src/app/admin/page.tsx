@@ -133,7 +133,7 @@ export default function AdminPage() {
   if (loading) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-cream">
-        <p className="font-display text-lg font-bold text-cocoa">Loading…</p>
+        <p className="font-display text-lg font-bold text-forest">Loading…</p>
       </main>
     );
   }
@@ -145,17 +145,17 @@ export default function AdminPage() {
           onSubmit={login}
           className="w-full max-w-sm rounded-sm bg-white p-7 shadow-xl"
         >
-          <h1 className="font-display text-2xl font-extrabold text-cocoa">Ice Cream Safa — Admin</h1>
-          <p className="mt-1 text-sm text-cocoa-soft">
+          <h1 className="font-display text-2xl font-extrabold text-forest">Ice Cream Safa — Admin</h1>
+          <p className="mt-1 text-sm text-mut">
             Sign in to change the menu, prices, photos and shop info.
           </p>
-          <label className="mt-5 block text-sm font-bold text-cocoa">
+          <label className="mt-5 block text-sm font-bold text-forest">
             Password
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-sm border-2 border-cream-dark px-3 py-2.5 outline-none focus:border-candy-400"
+              className="mt-1 w-full rounded-sm border-2 border-line px-3 py-2.5 outline-none focus:border-gold"
               placeholder="Admin password"
               autoFocus
             />
@@ -163,15 +163,15 @@ export default function AdminPage() {
           {loginError && <p className="mt-3 rounded-sm bg-red-50 px-3 py-2 text-sm font-bold text-red-700">{loginError}</p>}
           <button
             type="submit"
-            className="mt-4 w-full rounded-sm bg-candy-500 py-3 font-display font-extrabold text-white hover:bg-candy-600"
+            className="mt-4 w-full rounded-sm bg-gold py-3 font-display font-extrabold text-white hover:bg-gold-2 hover:text-forest"
           >
             Sign in
           </button>
-          <p className="mt-4 text-xs leading-relaxed text-cocoa-soft">
+          <p className="mt-4 text-xs leading-relaxed text-mut">
             Default password is <strong>admin123</strong> — change it in the Vercel environment
             variables (ADMIN_PASSWORD) on first login.
           </p>
-          <a href="/" className="mt-2 block text-center text-sm font-bold text-candy-600">
+          <a href="/" className="mt-2 block text-center text-sm font-bold text-gold">
             ← Back to the website
           </a>
         </form>
@@ -182,26 +182,26 @@ export default function AdminPage() {
   if (!content) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-cream">
-        <p className="font-display text-lg font-bold text-cocoa">Could not load content.</p>
+        <p className="font-display text-lg font-bold text-forest">Could not load content.</p>
       </main>
     );
   }
 
   const inputCls =
-    "mt-1 w-full rounded-sm border-2 border-cream-dark px-3 py-2 text-sm outline-none focus:border-candy-400";
-  const labelCls = "block text-xs font-extrabold uppercase tracking-wide text-cocoa-soft";
+    "mt-1 w-full rounded-sm border-2 border-line px-3 py-2 text-sm outline-none focus:border-gold";
+  const labelCls = "block text-xs font-extrabold uppercase tracking-wide text-mut";
 
   return (
     <main className="min-h-screen bg-cream px-4 py-6">
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-wrap items-center gap-3">
           <div>
-            <h1 className="font-display text-2xl font-extrabold text-cocoa">Ice Cream Safa — Admin</h1>
-            <p className="text-sm text-cocoa-soft">
+            <h1 className="font-display text-2xl font-extrabold text-forest">Ice Cream Safa — Admin</h1>
+            <p className="text-sm text-mut">
               Changes save to GitHub and go live when Vercel redeploys.{" "}
               {status &&
                 (status.hasToken ? (
-                  <span className="font-bold text-mint-600">
+                  <span className="font-bold text-forest-2">
                     GitHub connected ({status.owner}/{status.repo}).
                   </span>
                 ) : (
@@ -216,14 +216,14 @@ export default function AdminPage() {
               href="/"
               target="_blank"
               rel="noreferrer"
-              className="rounded-sm border-2 border-cream-dark bg-white px-4 py-2 text-sm font-bold text-cocoa"
+              className="rounded-sm border-2 border-line bg-white px-4 py-2 text-sm font-bold text-forest"
             >
               View site ↗
             </a>
             <button
               type="button"
               onClick={logout}
-              className="rounded-sm border-2 border-cream-dark bg-white px-4 py-2 text-sm font-bold text-cocoa"
+              className="rounded-sm border-2 border-line bg-white px-4 py-2 text-sm font-bold text-forest"
             >
               Log out
             </button>
@@ -237,7 +237,7 @@ export default function AdminPage() {
               type="button"
               onClick={() => setTab(t)}
               className={`rounded-sm px-4 py-2 font-display text-sm font-extrabold ${
-                tab === t ? "bg-candy-500 text-white shadow" : "bg-white text-cocoa-soft"
+                tab === t ? "bg-gold text-white shadow" : "bg-white text-mut"
               }`}
             >
               {t === "menu" ? "Menu items" : t === "shop" ? "Shop info" : "Hero"}
@@ -247,7 +247,7 @@ export default function AdminPage() {
             type="button"
             onClick={save}
             disabled={saving || !status?.hasToken}
-            className="ml-auto rounded-sm bg-mint-500 px-5 py-2 font-display text-sm font-extrabold text-white shadow disabled:cursor-not-allowed disabled:opacity-50 hover:bg-mint-600"
+            className="ml-auto rounded-sm bg-forest-2 px-5 py-2 font-display text-sm font-extrabold text-white shadow disabled:cursor-not-allowed disabled:opacity-50 hover:bg-forest"
           >
             {saving ? "Saving…" : "Save to GitHub"}
           </button>
@@ -256,7 +256,7 @@ export default function AdminPage() {
         {saveMsg && (
           <p
             className={`mt-4 rounded-sm px-4 py-3 text-sm font-bold ${
-              saveMsg.ok ? "bg-mint-100 text-mint-600" : "bg-red-50 text-red-700"
+              saveMsg.ok ? "bg-cream-2 text-forest-2" : "bg-red-50 text-red-700"
             }`}
           >
             {saveMsg.text}
@@ -273,7 +273,7 @@ export default function AdminPage() {
         {tab === "menu" && (
           <section className="mt-5">
             <div className="rounded-sm bg-white p-5 shadow-sm">
-              <h2 className="font-display text-lg font-extrabold text-cocoa">Category labels</h2>
+              <h2 className="font-display text-lg font-extrabold text-forest">Category labels</h2>
               <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {content.categories.map((cat) => (
                   <label key={cat.id} className={labelCls}>
@@ -314,13 +314,13 @@ export default function AdminPage() {
             </div>
 
             <div className="mt-4 flex items-center">
-              <h2 className="font-display text-lg font-extrabold text-cocoa">
+              <h2 className="font-display text-lg font-extrabold text-forest">
                 Menu items ({content.items.length})
               </h2>
               <button
                 type="button"
                 onClick={addItem}
-                className="ml-auto rounded-sm bg-candy-500 px-4 py-2 font-display text-sm font-extrabold text-white hover:bg-candy-600"
+                className="ml-auto rounded-sm bg-gold px-4 py-2 font-display text-sm font-extrabold text-white hover:bg-gold-2 hover:text-forest"
               >
                 + Add item
               </button>
@@ -433,7 +433,7 @@ export default function AdminPage() {
 
         {tab === "shop" && (
           <section className="mt-5 rounded-sm bg-white p-5 shadow-sm">
-            <h2 className="font-display text-lg font-extrabold text-cocoa">Shop info</h2>
+            <h2 className="font-display text-lg font-extrabold text-forest">Shop info</h2>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className={labelCls}>
                 Shop name
@@ -563,7 +563,7 @@ export default function AdminPage() {
 
         {tab === "hero" && (
           <section className="mt-5 rounded-sm bg-white p-5 shadow-sm">
-            <h2 className="font-display text-lg font-extrabold text-cocoa">Hero section</h2>
+            <h2 className="font-display text-lg font-extrabold text-forest">Hero section</h2>
             <div className="mt-3 grid grid-cols-1 gap-3">
               <label className={labelCls}>
                 Badge
@@ -622,7 +622,7 @@ export default function AdminPage() {
           </section>
         )}
 
-        <p className="mt-6 text-center text-xs text-cocoa-soft">
+        <p className="mt-6 text-center text-xs text-mut">
           Edits are saved to GitHub only when you press “Save to GitHub”. The live site updates
           after Vercel redeploys (usually under a minute). Raw file: public/content.json in the
           repo. Admin password and GitHub token live in Vercel environment variables — never in

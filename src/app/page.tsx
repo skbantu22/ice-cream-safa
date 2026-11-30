@@ -15,16 +15,18 @@ import CartDrawer from "@/components/CartDrawer";
 const CART_KEY = "safa-cart-v1";
 const STRIP = ["Vanilla", "Strawberry", "Mango", "Chocolate", "Blueberry", "Oreo", "Nutella", "Rose"];
 
+/** Ice-cream cone mark in Bismillah colours — gold scoop on a warm cone,
+ * drawn to sit inside the deep-green logo square. */
 function ConeLogo({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <path d="M24 44 12 22h24L24 44z" fill="#f5c07a" />
-      <path d="M14.5 26.5 24 44l9.5-17.5" fill="none" stroke="#d99a4e" strokeWidth="1.6" />
-      <path d="M17 25l14-2M15.5 30.5 31 28M18.5 36l11-1.5" stroke="#d99a4e" strokeWidth="1.4" />
-      <circle cx="24" cy="14" r="11" fill="#ff5c9d" />
-      <circle cx="19" cy="11" r="3.2" fill="#ffd6e7" />
-      <circle cx="29" cy="16" r="2.4" fill="#ffb1d2" />
-      <circle cx="24" cy="4.5" r="2.6" fill="#e0226f" />
+      <path d="M24 44 12 22h24L24 44z" fill="#e8c98a" />
+      <path d="M14.5 26.5 24 44l9.5-17.5" fill="none" stroke="#c9972f" strokeWidth="1.6" />
+      <path d="M17 25l14-2M15.5 30.5 31 28M18.5 36l11-1.5" stroke="#c9972f" strokeWidth="1.4" />
+      <circle cx="24" cy="14" r="11" fill="#e4b855" />
+      <circle cx="19" cy="11" r="3.2" fill="#fbf6ec" />
+      <circle cx="29" cy="16" r="2.4" fill="#f3ead7" />
+      <circle cx="24" cy="4.5" r="2.6" fill="#c9972f" />
     </svg>
   );
 }
@@ -61,22 +63,6 @@ function PinIcon({ className }: { className?: string }) {
       <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" />
       <circle cx="12" cy="10" r="2.5" />
     </svg>
-  );
-}
-
-/** Highlight "Ice Cream" in the hero title with the pink accent. */
-function HeroTitle({ title }: { title: string }) {
-  const parts = title.split(/ice cream/i);
-  if (parts.length < 2) {
-    return <>{title}</>;
-  }
-  const match = title.match(/ice cream/i)?.[0] ?? "Ice Cream";
-  return (
-    <>
-      {parts[0]}
-      <span className="text-candy-500">{match}</span>
-      {parts.slice(1).join("Ice Cream")}
-    </>
   );
 }
 
@@ -161,190 +147,266 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen">
-      {/* Header — cocoa bar, pink bottom border */}
-      <header className="sticky top-0 z-40 border-b-4 border-candy-500 bg-cocoa">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-          <a href="#top" className="flex min-w-0 items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-candy-500">
-              <ConeLogo className="h-9 w-9" />
-            </span>
-            <span className="leading-none">
-              <span className="block font-display text-xl font-extrabold text-white">
-                Ice Cream Safa
-              </span>
-              <span className="mt-1 block text-xs font-bold text-candy-200" dir="rtl">
-                {shop.nameAr} · Al Nuzha, Makkah
-              </span>
-            </span>
+      {/* Topbar — darkest green, like Bismillah */}
+      <div className="bg-forest-3 text-[13px] text-cream-3">
+        <div className="mx-auto flex w-[min(1200px,100%-32px)] flex-wrap items-center gap-x-6 gap-y-1 py-2">
+          <a href={`tel:${shop.phone}`} className="flex items-center gap-1.5 text-white hover:text-gold-2">
+            <PhoneIcon className="h-3.5 w-3.5" /> {shop.phoneDisplay}
           </a>
-          <nav className="ml-auto hidden items-center gap-6 text-sm font-bold text-white/80 md:flex">
-            <a href="#menu" className="hover:text-white">
-              Menu
-            </a>
-            <a href="#visit" className="hover:text-white">
-              Visit Us
-            </a>
-            <a href={`tel:${shop.phone}`} className="flex items-center gap-1.5 hover:text-white">
-              <PhoneIcon className="h-4 w-4" /> Call
-            </a>
-          </nav>
+          <span className="hidden sm:inline">Al Nuzha, Makkah</span>
+          <span className="hidden md:inline" dir="rtl">
+            {shop.nameAr}
+          </span>
           <a
             href={waLink(shop.whatsapp, `Hello ${shop.name}!`)}
             target="_blank"
             rel="noreferrer"
-            className="ml-auto hidden items-center gap-2 bg-whatsapp px-4 py-2.5 text-sm font-extrabold text-white transition hover:brightness-110 md:ml-0 md:flex"
+            className="ml-auto flex items-center gap-1.5 text-white hover:text-gold-2"
           >
-            <WhatsAppIcon className="h-4 w-4" /> <span className="hidden lg:inline">WhatsApp</span>
+            <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp ordering
           </a>
-          <button
-            type="button"
-            onClick={() => setCartOpen(true)}
-            className="flex shrink-0 items-center gap-2 bg-candy-500 px-4 py-2.5 font-display text-sm font-extrabold text-white transition hover:bg-candy-600"
-            aria-label={`Open cart, ${cartCount} items`}
-          >
-            <CartIcon className="h-5 w-5" />
-            <span>Cart</span>
-            {cartCount > 0 && (
-              <span className="bg-cocoa px-2 py-0.5 text-xs font-extrabold text-white">
-                {cartCount}
+        </div>
+      </div>
+
+      {/* Header — deep green with the official logo in a white circular badge.
+          Sticky, Bismillah structure: logo left, nav centre, actions right. */}
+      <header className="sticky top-0 z-40 border-b-2 border-gold bg-forest shadow-[0_6px_24px_rgba(0,0,0,0.18)]">
+        <div className="mx-auto flex w-[min(1200px,100%-32px)] items-center justify-between gap-4 py-2.5">
+          <a href="#top" className="flex items-center gap-3">
+            {/* Official logo — used as-is, in a clean white circular badge. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/safa-logo.jpg"
+              alt="Ice Cream Safa — Sweet Moments, Happy Hearts"
+              className="h-12 w-12 shrink-0 rounded-full bg-white object-cover p-0.5 ring-2 ring-gold-2"
+            />
+            <span className="leading-none">
+              <span className="block font-display text-[22px] font-bold text-white">
+                Ice Cream Safa
               </span>
-            )}
-          </button>
+              <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-2">
+                Makkah · Al Nuzha
+              </span>
+            </span>
+          </a>
+          <nav className="hidden items-center gap-1 text-[15px] font-medium text-white/85 md:flex">
+            <a href="#menu" className="px-3 py-2 hover:bg-forest-2 hover:text-white">
+              Menu
+            </a>
+            <a href="#visit" className="px-3 py-2 hover:bg-forest-2 hover:text-white">
+              Visit Us
+            </a>
+            <a href={`tel:${shop.phone}`} className="px-3 py-2 hover:bg-forest-2 hover:text-white">
+              Contact
+            </a>
+          </nav>
+          <div className="flex items-center gap-2">
+            <a
+              href={waLink(shop.whatsapp, `Hello ${shop.name}!`)}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden items-center gap-2 bg-whatsapp px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 sm:flex"
+            >
+              <WhatsAppIcon className="h-4 w-4" /> WhatsApp
+            </a>
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              className="relative flex items-center gap-2 bg-gold px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gold-2 hover:text-forest"
+              aria-label={`Open cart, ${cartCount} items`}
+            >
+              <CartIcon className="h-5 w-5" />
+              <span className="hidden sm:inline">Cart</span>
+              {cartCount > 0 && (
+                <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center bg-forest px-1 text-[11px] font-bold text-white">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Hero — split: copy left, photo right */}
-      <section id="top" className="bg-cream">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:py-14 lg:grid-cols-2 lg:items-center lg:py-16">
-          <div className="order-2 lg:order-1">
-            <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-candy-600">
-              Soft-serve · Al Nuzha, Makkah
-            </p>
-            <h1 className="mt-4 font-display text-5xl font-extrabold leading-[0.95] text-cocoa sm:text-6xl">
-              <HeroTitle title={content.hero.title} />
+      {/* Hero — full-bleed photo, deep-green overlay, gold button (Bismillah style) */}
+      <section id="top" className="relative overflow-hidden bg-forest">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={content.hero.photo}
+          alt="Ice Cream Safa shop — Life is better with Ice Cream"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-forest-3/95 via-forest/80 to-forest/25" />
+        <div className="relative mx-auto w-[min(1200px,100%-32px)] py-20 sm:py-28">
+          <div className="max-w-2xl">
+            <span className="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-gold-2">
+              Ice Cream Safa · Al Nuzha, Makkah
+            </span>
+            <h1 className="mt-3 font-display text-5xl font-bold leading-[1.08] text-white sm:text-6xl">
+              Life is better with Ice Cream
             </h1>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-cocoa-soft">
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-cream-3">
               {content.hero.subtitle}
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-6">
-              <div>
-                <p className="font-display text-3xl font-extrabold text-cocoa">{items.length}</p>
-                <p className="text-xs font-bold uppercase tracking-wider text-cocoa-soft">Items</p>
-              </div>
-              <div className="h-10 w-px bg-cocoa/15" />
-              <div>
-                <p className="font-display text-3xl font-extrabold text-cocoa">{categories.length}</p>
-                <p className="text-xs font-bold uppercase tracking-wider text-cocoa-soft">Categories</p>
-              </div>
-              <div className="h-10 w-px bg-cocoa/15" />
-              <div>
-                <p className="font-display text-3xl font-extrabold text-candy-600">
-                  {formatPrice(content.flatPrice, content.currency)}
-                </p>
-                <p className="text-xs font-bold uppercase tracking-wider text-cocoa-soft">Every item</p>
-              </div>
-            </div>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#menu"
-                className="bg-candy-500 px-7 py-3.5 font-display text-base font-extrabold text-white transition hover:bg-candy-600"
+                className="bg-gold px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-forest-3/40 transition hover:bg-gold-2 hover:text-forest"
               >
-                See the menu
+                Order Now
               </a>
               <a
                 href={waLink(shop.whatsapp, `Hello ${shop.name}! I would like to order.`)}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 border-2 border-cocoa bg-white px-6 py-3 font-display text-base font-extrabold text-cocoa transition hover:border-candy-500 hover:text-candy-600"
+                className="flex items-center gap-2 border border-white/70 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-white hover:text-forest"
               >
-                <WhatsAppIcon className="h-5 w-5 text-whatsapp" /> Order on WhatsApp
+                <WhatsAppIcon className="h-5 w-5" /> Order on WhatsApp
               </a>
             </div>
-            <p className="mt-5 font-display text-base font-extrabold text-cocoa" dir="rtl">
-              {shop.nameAr}
+            <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold text-white/85">
+              <span>
+                <strong className="font-display text-lg text-gold-2">{items.length}</strong> items
+              </span>
+              <span className="text-gold-2">◆</span>
+              <span>
+                <strong className="font-display text-lg text-gold-2">{categories.length}</strong> categories
+              </span>
+              <span className="text-gold-2">◆</span>
+              <span>
+                Everything{" "}
+                <strong className="font-display text-lg text-gold-2">
+                  {formatPrice(content.flatPrice, content.currency)}
+                </strong>
+              </span>
             </p>
-          </div>
-          <div className="relative order-1 lg:order-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={content.hero.photo}
-              alt="Ice Cream Safa shop — Life is better with Ice Cream"
-              className="aspect-[4/3] w-full object-cover sm:aspect-[16/10]"
-            />
-            <div className="absolute bottom-4 left-4 bg-gold px-4 py-3 leading-none">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-cocoa">Flat price</p>
-              <p className="mt-1 font-display text-xl font-extrabold text-cocoa">
-                Everything {formatPrice(content.flatPrice, content.currency)}
-              </p>
-            </div>
-            <span className="absolute right-4 top-4 bg-white/95 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-candy-700">
-              {content.hero.badge}
-            </span>
           </div>
         </div>
       </section>
 
-      {/* Flavour marquee */}
-      <div className="overflow-hidden bg-candy-500 py-3" aria-hidden="true">
+      {/* Strip — cream, gold left borders (Bismillah style) */}
+      <section className="border-b border-line bg-cream-2">
+        <div className="mx-auto grid w-[min(1200px,100%-32px)] grid-cols-2 gap-3 py-5 lg:grid-cols-4">
+          {[
+            ["Fresh soft-serve", "Made fresh every day"],
+            ["Everything 10 SAR", "One flat price, no surprises"],
+            ["WhatsApp ordering", "Order & collect from the shop"],
+            ["Al Nuzha, Makkah", "Find us in the heart of Makkah"],
+          ].map(([b, s], i) => (
+            <div
+              key={b}
+              className={`flex flex-col border-l-[3px] py-1 pl-4 text-sm text-mut ${i === 0 ? "border-gold" : "border-gold-2"}`}
+            >
+              <b className="text-[15px] text-forest">{b}</b>
+              <span>{s}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Flavour marquee — gold band */}
+      <div className="overflow-hidden bg-gold py-2.5" aria-hidden="true">
         <div className="flex w-max animate-marquee gap-0">
           {[...STRIP, ...STRIP, ...STRIP, ...STRIP].map((f, i) => (
-            <span key={i} className="flex items-center font-display text-sm font-extrabold text-white">
+            <span key={i} className="flex items-center font-display text-sm font-bold text-white">
               <span className="px-5">{f}</span>
-              <span className="text-gold">◆</span>
+              <span className="text-forest">◆</span>
             </span>
           ))}
         </div>
       </div>
 
-      {/* Menu */}
-      <section id="menu" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:py-16">
-        <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-candy-600">
-            Our menu
+      {/* Categories — Bismillah "Our Menu Categories" rhythm: a grid of cards
+          with a cream icon circle. Clicking one filters the menu below. */}
+      <section className="mx-auto w-[min(1200px,100%-32px)] py-16">
+        <div className="text-center">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            Explore
+          </span>
+          <h2 className="mt-2 font-display text-4xl font-bold text-forest sm:text-5xl">
+            Our Menu Categories
+          </h2>
+          <span className="mx-auto mt-3 block h-[3px] w-14 bg-gradient-to-r from-gold to-gold-2" />
+          <p className="mx-auto mt-4 max-w-xl text-mut">
+            From crunchy cones to fresh juice — every category, every item, just{" "}
+            {formatPrice(content.flatPrice, content.currency)}.
           </p>
-          <h2 className="mt-2 font-display text-4xl font-extrabold text-cocoa sm:text-5xl">
+        </div>
+        <div className="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-3">
+          {categories.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => {
+                setActiveCat(c.id);
+                document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="group flex flex-col items-center gap-1 border border-line bg-white px-3 py-7 text-center transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_10px_30px_rgba(14,59,46,0.10)]"
+            >
+              <span className="grid h-16 w-16 place-items-center bg-cream-2 transition duration-300 group-hover:rotate-[-6deg] group-hover:bg-gold-2">
+                <ConeLogo className="h-10 w-10" />
+              </span>
+              <b className="mt-2 font-display text-lg font-bold leading-tight text-forest">
+                {c.label}
+              </b>
+              <small className="text-[13px] text-mut">
+                {catCount.get(c.id) ?? 0} items · {formatPrice(content.flatPrice, content.currency)} each
+              </small>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Menu */}
+      <section id="menu" className="scroll-mt-24 bg-cream py-16">
+        <div className="mx-auto w-[min(1200px,100%-32px)]">
+        <div className="text-center">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            Our menu
+          </span>
+          <h2 className="mt-2 font-display text-4xl font-bold text-forest sm:text-5xl">
             Pick your favourite
           </h2>
-          <p className="mt-3 max-w-xl text-cocoa-soft">
+          <span className="mx-auto mt-3 block h-[3px] w-14 bg-gradient-to-r from-gold to-gold-2" />
+          <p className="mx-auto mt-4 max-w-xl text-mut">
             Cones, plates, cups, boxes, minis and fresh juice — every item{" "}
-            <strong className="text-cocoa">{formatPrice(content.flatPrice, content.currency)}</strong>.
+            <strong className="text-forest">{formatPrice(content.flatPrice, content.currency)}</strong>.
             Tap any item to see it up close.
           </p>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-2">
+        {/* Category tabs — Bismillah tab style: gold underline on active */}
+        <div className="no-scrollbar -mx-4 mt-10 flex gap-1 overflow-x-auto border-b-2 border-line px-4">
           <button
             type="button"
             onClick={() => setActiveCat("all")}
-            className={`px-4 py-2.5 font-display text-sm font-extrabold transition ${
+            className={`shrink-0 border-b-[3px] px-4 py-2.5 text-sm font-semibold transition ${
               activeCat === "all"
-                ? "bg-cocoa text-white"
-                : "border border-cocoa/20 bg-white text-cocoa hover:border-cocoa"
+                ? "-mb-[2px] border-gold text-forest"
+                : "border-transparent text-mut hover:text-forest"
             }`}
           >
-            All Items <span className={activeCat === "all" ? "text-candy-300" : "text-candy-600"}>{items.length}</span>
+            All Items{" "}
+            <span className="text-gold">({items.length})</span>
           </button>
           {categories.map((c) => (
             <button
               key={c.id}
               type="button"
               onClick={() => setActiveCat(c.id)}
-              className={`px-4 py-2.5 font-display text-sm font-extrabold transition ${
+              className={`shrink-0 border-b-[3px] px-4 py-2.5 text-sm font-semibold transition ${
                 activeCat === c.id
-                  ? "bg-candy-500 text-white"
-                  : "border border-cocoa/20 bg-white text-cocoa hover:border-candy-500 hover:text-candy-600"
+                  ? "-mb-[2px] border-gold text-forest"
+                  : "border-transparent text-mut hover:text-forest"
               }`}
             >
               {c.label}{" "}
-              <span className={activeCat === c.id ? "text-white/80" : "text-candy-600"}>
-                {catCount.get(c.id) ?? 0}
-              </span>
+              <span className="text-gold">({catCount.get(c.id) ?? 0})</span>
             </button>
           ))}
         </div>
 
         {visible.length === 0 ? (
-          <p className="py-16 text-center text-cocoa-soft">
+          <p className="py-16 text-center text-mut">
             No items in this category yet — check back soon, or ask us on WhatsApp.
           </p>
         ) : (
@@ -352,41 +414,47 @@ export default function HomePage() {
             {visible.map((item) => (
               <article
                 key={item.id}
-                className="group cursor-pointer border border-cocoa/10 bg-white transition hover:-translate-y-1 hover:border-candy-300 hover:shadow-xl hover:shadow-candy-500/10"
+                className="group flex cursor-pointer flex-col overflow-hidden border border-line bg-white transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_10px_30px_rgba(14,59,46,0.10)]"
                 onClick={() => setSelected(item)}
               >
-                <div className="relative">
+                <div className="relative aspect-[4/3] overflow-hidden bg-cream-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.photo}
                     alt={item.name}
                     loading="lazy"
-                    className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute right-3 top-3 bg-candy-500 px-3 py-1.5 font-display text-sm font-extrabold text-white">
+                  <span className="absolute left-3 top-3 bg-gold px-2.5 py-1 font-display text-sm font-bold text-white">
                     {formatPrice(item.price, content.currency)}
                   </span>
-                  <span className="absolute bottom-3 left-3 bg-cocoa px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
-                    {catLabel.get(item.category) ?? item.category}
-                  </span>
                 </div>
-                <div className="p-5">
-                  <h3 className="font-display text-xl font-extrabold leading-snug text-cocoa">
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-gold">
+                    {catLabel.get(item.category) ?? item.category}
+                  </p>
+                  <h3 className="mt-1 font-display text-[22px] font-bold leading-snug text-forest">
                     {item.name}
                   </h3>
-                  <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-cocoa-soft">{item.description}</p>
+                  <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-mut">{item.description}</p>
                   {item.flavours.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {item.flavours.map((f) => (
                         <span
                           key={f}
-                          className="border border-candy-300 bg-white px-2.5 py-1 text-xs font-bold text-candy-600"
+                          className="bg-cream-2 px-2.5 py-1 text-xs font-semibold text-forest-2"
                         >
                           {f}
                         </span>
                       ))}
                     </div>
                   )}
+                  <div className="mt-4 flex items-baseline gap-2 border-t border-line pt-4">
+                    <span className="font-display text-xl font-bold text-forest">
+                      {formatPrice(item.price, content.currency)}
+                    </span>
+                    <span className="text-xs font-medium text-mut">Flat price</span>
+                  </div>
                   <div className="mt-4 flex items-center gap-2">
                     <button
                       type="button"
@@ -394,9 +462,9 @@ export default function HomePage() {
                         e.stopPropagation();
                         addToCart(item, 1);
                       }}
-                      className="flex flex-1 items-center justify-center gap-2 bg-candy-500 px-4 py-3 font-display text-sm font-extrabold text-white transition hover:bg-candy-600"
+                      className="flex flex-1 items-center justify-center gap-2 bg-gold px-4 py-3 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(14,59,46,0.18)] transition hover:bg-gold-2 hover:text-forest"
                     >
-                      <CartIcon className="h-4 w-4" /> Add to cart
+                      <CartIcon className="h-4 w-4" /> Buy now
                     </button>
                     <button
                       type="button"
@@ -404,7 +472,7 @@ export default function HomePage() {
                         e.stopPropagation();
                         setSelected(item);
                       }}
-                      className="border-2 border-cocoa px-4 py-2.5 font-display text-sm font-extrabold text-cocoa transition hover:border-candy-500 hover:text-candy-600"
+                      className="border-[1.5px] border-forest px-4 py-[11px] text-sm font-semibold text-forest transition hover:bg-forest hover:text-white"
                     >
                       Details
                     </button>
@@ -414,55 +482,81 @@ export default function HomePage() {
             ))}
           </div>
         )}
+        </div>
       </section>
 
-      {/* Visit us — cocoa section */}
-      <section id="visit" className="border-t-[6px] border-candy-500 bg-cocoa text-white">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-          <div className="grid gap-10 lg:grid-cols-2">
+      {/* Offer band — deep green gradient (Bismillah style) */}
+      <section className="bg-gradient-to-br from-forest to-forest-3 text-white">
+        <div className="mx-auto flex w-[min(1200px,100%-32px)] flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-center">
+          <div>
+            <span className="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-gold-2">
+              One flat price
+            </span>
+            <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">
+              Everything on the menu — just 10 SAR
+            </h2>
+            <p className="mt-2 max-w-xl text-cream-3/85">
+              Cones, plates, cups, boxes, minis and fresh juice. No small print, no surprises —
+              pick anything you like.
+            </p>
+          </div>
+          <a
+            href="#menu"
+            className="shrink-0 bg-gold px-7 py-3.5 text-base font-semibold text-white transition hover:bg-gold-2 hover:text-forest"
+          >
+            See the menu
+          </a>
+        </div>
+      </section>
+
+      {/* Visit us — cream section, green order panel (Bismillah reserve-card style) */}
+      <section id="visit" className="bg-cream py-16">
+        <div className="mx-auto w-[min(1200px,100%-32px)]">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-candy-300">
+              <span className="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-gold">
                 Visit us
-              </p>
-              <h2 className="mt-2 font-display text-4xl font-extrabold sm:text-5xl">
+              </span>
+              <h2 className="mt-2 font-display text-4xl font-bold text-forest sm:text-5xl">
                 Find us in Al Nuzha, Makkah
               </h2>
-              <p className="mt-4 leading-relaxed text-white/75">{shop.tagline}</p>
+              <span className="mt-3 block h-[3px] w-14 bg-gradient-to-r from-gold to-gold-2" />
+              <p className="mt-4 leading-relaxed text-mut">{shop.tagline}</p>
               <div className="mt-6 space-y-4 text-[15px]">
                 <p className="flex items-start gap-3">
-                  <PinIcon className="mt-0.5 h-5 w-5 shrink-0 text-candy-400" />
-                  <span>
+                  <PinIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                  <span className="text-ink">
                     {shop.addressEn}
-                    <span className="mt-1 block text-white/60" dir="rtl">
+                    <span className="mt-1 block text-mut" dir="rtl">
                       {shop.addressAr}
                     </span>
                   </span>
                 </p>
                 <p className="flex items-center gap-3">
-                  <PhoneIcon className="h-5 w-5 shrink-0 text-candy-400" />
-                  <a href={`tel:${shop.phone}`} className="font-bold text-white hover:text-candy-200">
+                  <PhoneIcon className="h-5 w-5 shrink-0 text-gold" />
+                  <a href={`tel:${shop.phone}`} className="font-semibold text-forest hover:text-gold">
                     {shop.phoneDisplay}
                   </a>
                 </p>
                 {shop.hours && (
-                  <p>
-                    <strong>Hours:</strong> {shop.hours}
+                  <p className="text-mut">
+                    <strong className="text-ink">Hours:</strong> {shop.hours}
                   </p>
                 )}
               </div>
             </div>
-            <div className="bg-cream p-6 text-cocoa sm:p-8">
-              <p className="font-display text-2xl font-extrabold">Order ahead</p>
-              <p className="mt-2 text-sm leading-relaxed text-cocoa-soft">
+            <div className="bg-gradient-to-br from-forest to-forest-2 p-8 text-white shadow-[0_18px_50px_rgba(14,59,46,0.16)] sm:p-10">
+              <h3 className="font-display text-3xl font-bold">Order ahead</h3>
+              <p className="mt-3 leading-relaxed text-cream-3/85">
                 Pick your items from the menu, send the order on WhatsApp, and collect it fresh
                 from the shop. Every item is just {formatPrice(content.flatPrice, content.currency)}.
               </p>
-              <div className="mt-6 flex flex-col gap-3">
+              <div className="mt-7 flex flex-col gap-3">
                 <a
                   href={waLink(shop.whatsapp, `Hello ${shop.name}!`)}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-2 bg-whatsapp px-5 py-3.5 font-display font-extrabold text-white transition hover:brightness-110"
+                  className="flex items-center justify-center gap-2 bg-whatsapp px-5 py-3.5 font-semibold text-white transition hover:brightness-110"
                 >
                   <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
                 </a>
@@ -470,14 +564,17 @@ export default function HomePage() {
                   href={`https://www.google.com/maps?q=${shop.mapLat},${shop.mapLon}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-2 border-2 border-cocoa px-5 py-3 font-display font-extrabold text-cocoa transition hover:border-candy-500 hover:text-candy-600"
+                  className="flex items-center justify-center gap-2 border border-white/70 px-5 py-3.5 font-semibold text-white transition hover:bg-white hover:text-forest"
                 >
                   <PinIcon className="h-5 w-5" /> Get directions
                 </a>
               </div>
+              <p className="mt-5 text-sm text-gold-2">
+                {shop.nameAr} — {shop.phoneDisplay}
+              </p>
             </div>
           </div>
-          <div className="mt-10">
+          <div className="mt-10 overflow-hidden border border-line bg-white p-2 shadow-[0_6px_24px_rgba(14,59,46,0.06)]">
             <iframe
               title="Ice Cream Safa location — Al Nuzha, Makkah"
               src={`https://www.google.com/maps?q=${shop.mapLat},${shop.mapLon}&z=15&output=embed`}
@@ -489,46 +586,67 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-cocoa-3 text-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:flex-row sm:items-start sm:justify-between">
+      {/* Footer — darkest green (Bismillah style) */}
+      <footer className="bg-forest-3 text-[#cfc6ad]">
+        <div className="mx-auto grid w-[min(1200px,100%-32px)] gap-9 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center bg-candy-500">
-                <ConeLogo className="h-9 w-9" />
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/safa-logo.jpg"
+                alt="Ice Cream Safa"
+                className="h-12 w-12 shrink-0 rounded-full bg-white object-cover p-0.5 ring-2 ring-gold-2"
+              />
               <span>
-                <span className="block font-display text-xl font-extrabold">Ice Cream Safa</span>
-                <span className="mt-1 block text-sm font-bold text-candy-200" dir="rtl">
-                  {shop.nameAr}
+                <span className="block font-display text-xl font-bold text-white">Ice Cream Safa</span>
+                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-2">
+                  Makkah · Al Nuzha
                 </span>
               </span>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">{shop.tagline}</p>
-            <p className="mt-4 text-sm font-bold text-white/80">
-              Every item {formatPrice(content.flatPrice, content.currency)} · Order:{" "}
-              <a href={`tel:${shop.phone}`} className="text-white hover:text-candy-200">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed">{shop.tagline}</p>
+            <p className="mt-4 text-sm font-semibold text-white">
+              Every item {formatPrice(content.flatPrice, content.currency)} ·{" "}
+              <a href={`tel:${shop.phone}`} className="text-gold-2 hover:text-white">
                 {shop.phoneDisplay}
               </a>
             </p>
           </div>
-          <div className="text-sm text-white/70">
-            <p className="font-display font-extrabold text-white">Visit us</p>
-            <p className="mt-2 max-w-xs leading-relaxed">{shop.addressEn}</p>
-            <p className="mt-1 text-white/50" dir="rtl">
+          <div>
+            <h4 className="font-sans text-[13px] font-semibold uppercase tracking-[0.12em] text-white">
+              Menu
+            </h4>
+            <ul className="mt-3 space-y-2 text-sm">
+              {categories.slice(0, 5).map((c) => (
+                <li key={c.id}>
+                  <a href="#menu" className="hover:text-gold-2">
+                    {c.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-sans text-[13px] font-semibold uppercase tracking-[0.12em] text-white">
+              Visit us
+            </h4>
+            <p className="mt-3 text-sm leading-relaxed">{shop.addressEn}</p>
+            <p className="mt-1 text-sm" dir="rtl">
               {shop.addressAr}
             </p>
           </div>
-          <div className="text-sm">
-            <p className="font-display font-extrabold">Quick links</p>
-            <ul className="mt-2 space-y-2 text-white/70">
+          <div>
+            <h4 className="font-sans text-[13px] font-semibold uppercase tracking-[0.12em] text-white">
+              Quick links
+            </h4>
+            <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <a href="#menu" className="hover:text-white">
+                <a href="#menu" className="hover:text-gold-2">
                   Menu
                 </a>
               </li>
               <li>
-                <a href="#visit" className="hover:text-white">
+                <a href="#visit" className="hover:text-gold-2">
                   Visit us
                 </a>
               </li>
@@ -537,20 +655,20 @@ export default function HomePage() {
                   href={waLink(shop.whatsapp, `Hello ${shop.name}!`)}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-white"
+                  className="hover:text-gold-2"
                 >
                   Order on WhatsApp
                 </a>
               </li>
               <li>
-                <a href="/admin" className="text-white/40 hover:text-white">
+                <a href="/admin" className="text-[#a79d84] hover:text-gold-2">
                   Admin
                 </a>
               </li>
             </ul>
           </div>
         </div>
-        <div className="border-t border-white/10 py-4 text-center text-xs text-white/40">
+        <div className="border-t border-white/10 py-4 text-center text-[13px] text-[#a79d84]">
           © {new Date().getFullYear()} Ice Cream Safa, Makkah — Everything {formatPrice(content.flatPrice, content.currency)}
         </div>
       </footer>
@@ -571,7 +689,7 @@ export default function HomePage() {
         <button
           type="button"
           onClick={() => setCartOpen(true)}
-          className="fixed inset-x-4 bottom-5 z-40 flex items-center justify-between bg-cocoa px-5 py-3.5 font-display font-extrabold text-white shadow-2xl sm:hidden"
+          className="fixed inset-x-4 bottom-5 z-40 flex items-center justify-between bg-forest px-5 py-3.5 font-display font-bold text-white shadow-2xl sm:hidden"
         >
           <span className="flex items-center gap-2">
             <CartIcon className="h-5 w-5" /> {cartCount} item{cartCount > 1 ? "s" : ""}
@@ -584,7 +702,7 @@ export default function HomePage() {
 
       {/* Toast */}
       {toast && (
-        <div className="fixed bottom-24 left-1/2 z-[85] -translate-x-1/2 animate-pop bg-cocoa px-5 py-2.5 text-sm font-bold text-white shadow-xl sm:bottom-6">
+        <div className="fixed bottom-24 left-1/2 z-[85] -translate-x-1/2 animate-pop bg-forest px-5 py-2.5 text-sm font-semibold text-white shadow-xl sm:bottom-6">
           {toast}
         </div>
       )}

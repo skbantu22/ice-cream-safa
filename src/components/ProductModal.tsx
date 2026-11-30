@@ -6,7 +6,7 @@ import { formatPrice, waLink, type MenuItem } from "@/lib/content";
 
 /* Premium product detail: big 16/9 photo (tap to open the zoom + pan
  * lightbox), category tag, flavours, quantity, add to cart and direct
- * WhatsApp order — sharp 2px corners, cocoa + pink + cream. */
+ * WhatsApp order — Bismillah style: deep green + gold + cream, sharp 2px. */
 
 function CloseIcon({ className }: { className?: string }) {
   return (
@@ -75,7 +75,7 @@ export default function ProductModal({
   return (
     <>
       <div
-        className="fixed inset-0 z-[70] flex items-end justify-center bg-cocoa-3/80 p-0 animate-fade-in sm:items-center sm:p-6"
+        className="fixed inset-0 z-[70] flex items-end justify-center bg-forest-3/85 p-0 animate-fade-in sm:items-center sm:p-6"
         onClick={onClose}
       >
         <div
@@ -87,7 +87,7 @@ export default function ProductModal({
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center bg-white text-cocoa shadow-lg transition hover:bg-candy-500 hover:text-white"
+            className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center bg-white text-forest shadow-lg transition hover:bg-gold hover:text-white"
             aria-label="Close"
           >
             <CloseIcon className="h-5 w-5" />
@@ -104,37 +104,37 @@ export default function ProductModal({
             <button
               type="button"
               onClick={() => setLightbox(true)}
-              className="absolute bottom-3 right-3 flex items-center gap-1.5 bg-cocoa/85 px-3 py-2 text-xs font-bold text-white transition hover:bg-cocoa"
+              className="absolute bottom-3 right-3 flex items-center gap-1.5 bg-forest/85 px-3 py-2 text-xs font-bold text-white transition hover:bg-forest"
             >
               <ZoomIcon className="h-4 w-4" /> Tap photo to zoom
             </button>
-            <span className="absolute right-3 top-3 bg-candy-500 px-3 py-1.5 font-display text-base font-extrabold text-white">
+            <span className="absolute right-3 top-3 bg-gold px-3 py-1.5 font-display text-base font-extrabold text-white">
               {formatPrice(item.price, currency)}
             </span>
-            <span className="absolute left-3 top-3 bg-cocoa px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
+            <span className="absolute left-3 top-3 bg-forest px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
               {categoryLabel}
             </span>
           </div>
 
           <div className="p-6 sm:p-8">
-            <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-candy-600">
+            <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-gold">
               {categoryLabel}
             </p>
-            <h3 className="mt-2 font-display text-3xl font-extrabold leading-tight text-cocoa sm:text-4xl">
+            <h3 className="mt-2 font-display text-3xl font-extrabold leading-tight text-forest sm:text-4xl">
               {item.name}
             </h3>
-            <p className="mt-3 text-base leading-relaxed text-cocoa-soft">{item.description}</p>
+            <p className="mt-3 text-base leading-relaxed text-forest-soft">{item.description}</p>
 
             {item.flavours.length > 0 && (
               <div className="mt-5">
-                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-cocoa-soft">
+                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-forest-soft">
                   Flavours
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {item.flavours.map((f) => (
                     <span
                       key={f}
-                      className="border border-candy-300 bg-white px-3 py-1.5 text-sm font-bold text-candy-600"
+                      className="border border-gold-2 bg-white px-3 py-1.5 text-sm font-bold text-gold"
                     >
                       {f}
                     </span>
@@ -143,32 +143,32 @@ export default function ProductModal({
               </div>
             )}
 
-            <div className="mt-6 flex items-center gap-4 border-t border-cocoa/10 pt-5">
+            <div className="mt-6 flex items-center gap-4 border-t border-line pt-5">
               <div>
-                <p className="font-display text-3xl font-extrabold leading-none text-cocoa">
+                <p className="font-display text-3xl font-extrabold leading-none text-forest">
                   {formatPrice(item.price, currency)}
                 </p>
-                <p className="mt-1 text-xs font-bold text-cocoa-soft">
+                <p className="mt-1 text-xs font-bold text-forest-soft">
                   Flat price — same as everything on the menu
                 </p>
               </div>
             </div>
 
             <div className="mt-5 flex items-center gap-3">
-              <div className="flex items-center border-2 border-cocoa">
+              <div className="flex items-center border-2 border-forest">
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  className="flex h-12 w-11 items-center justify-center text-xl font-extrabold text-cocoa transition hover:bg-cream-2"
+                  className="flex h-12 w-11 items-center justify-center text-xl font-extrabold text-forest transition hover:bg-cream-2"
                   aria-label="Decrease quantity"
                 >
                   −
                 </button>
-                <span className="w-10 text-center font-display text-lg font-extrabold text-cocoa">{qty}</span>
+                <span className="w-10 text-center font-display text-lg font-extrabold text-forest">{qty}</span>
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.min(20, q + 1))}
-                  className="flex h-12 w-11 items-center justify-center text-xl font-extrabold text-cocoa transition hover:bg-cream-2"
+                  className="flex h-12 w-11 items-center justify-center text-xl font-extrabold text-forest transition hover:bg-cream-2"
                   aria-label="Increase quantity"
                 >
                   +
@@ -180,7 +180,7 @@ export default function ProductModal({
                   onAdd(item, qty);
                   onClose();
                 }}
-                className="flex flex-1 items-center justify-center gap-2 bg-candy-500 px-4 py-3.5 font-display text-base font-extrabold text-white transition hover:bg-candy-600"
+                className="flex flex-1 items-center justify-center gap-2 bg-gold px-4 py-3.5 font-display text-base font-extrabold text-white transition hover:bg-gold-2 hover:text-forest"
               >
                 <CartIcon className="h-5 w-5" /> Add to cart • {formatPrice(item.price * qty, currency)}
               </button>
