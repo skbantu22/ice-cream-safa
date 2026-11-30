@@ -348,6 +348,29 @@ export default function ProductPage() {
           </div>
         </div>
 
+        {/* Video — the shop's own video, embedded big so it is easy to find
+            and play (YouTube Shorts / direct video). */}
+        {(videoEmbed || videoFile) && (
+          <section className="mt-12 border-t border-line pt-10">
+            <h2 className="font-display text-2xl font-extrabold text-forest">
+              {t(lang, "modal.video")}
+            </h2>
+            <div className="mt-4 aspect-video w-full max-w-2xl overflow-hidden bg-forest-3">
+              {videoEmbed ? (
+                <iframe
+                  src={videoEmbed}
+                  title={`${itemNameFor(lang, item.id, item.name)} video`}
+                  className="h-full w-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : (
+                <video src={videoFile!} controls playsInline preload="metadata" className="h-full w-full object-cover" />
+              )}
+            </div>
+          </section>
+        )}
+
         {/* Related products — same category, with a short description */}
         {related.length > 0 && (
           <section className="mt-16 border-t border-line pt-10">
