@@ -365,7 +365,7 @@ export default function ProductPage() {
             <div
               className={`mt-4 overflow-hidden bg-forest-3 ${
                 item.video?.includes("/shorts/")
-                  ? "mx-auto aspect-[9/16] w-full max-w-[320px]"
+                  ? "mx-auto aspect-[9/16] w-full max-w-[240px]"
                   : "aspect-video w-full max-w-2xl"
               }`}
             >
