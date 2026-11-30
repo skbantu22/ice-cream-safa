@@ -52,7 +52,7 @@ export default function SiteHeader({
         <div className="flex items-center gap-2.5">
           {/* Language toggle — EN | عربي, visible on desktop and mobile. */}
           <div
-            className="flex shrink-0 items-center overflow-hidden border-[1.5px] border-forest text-xs font-bold"
+            className="flex shrink-0 items-center overflow-hidden rounded-full border-[1.5px] border-forest text-xs font-bold"
             role="group"
             aria-label="Language / اللغة"
           >
