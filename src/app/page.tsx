@@ -541,14 +541,14 @@ export default function HomePage() {
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 to-transparent" />
-                    <span className="absolute inset-x-2 bottom-3 text-center font-display text-[11px] font-bold leading-[1.15] text-white drop-shadow line-clamp-2 sm:bottom-3.5 sm:text-xs">
+                    <span className="absolute inset-x-2 bottom-3 text-center text-[12px] font-bold leading-[1.2] text-white drop-shadow line-clamp-2 sm:bottom-3.5 sm:text-[13px]">
                       {c.label}
                     </span>
                   </span>
                 ) : (
                   <span className="relative grid h-28 w-28 shrink-0 place-items-center rounded-full bg-forest ring-1 ring-line sm:h-28 sm:w-28">
                     <ConeLogo className="h-12 w-12" />
-                    <span className="absolute inset-x-2 bottom-3 text-center font-display text-[11px] font-bold leading-[1.15] text-white line-clamp-2 sm:bottom-3.5 sm:text-xs">
+                    <span className="absolute inset-x-2 bottom-3 text-center text-[12px] font-bold leading-[1.2] text-white line-clamp-2 sm:bottom-3.5 sm:text-[13px]">
                       {c.label}
                     </span>
                   </span>
