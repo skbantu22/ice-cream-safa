@@ -500,9 +500,10 @@ export default function HomePage() {
       {/* Categories — Bismillah Hotel reference style: centred dark-green
           serif heading + short gold underline + grey subtitle, then a
           2-column grid of airy cream cards with TIGHT gaps (no slider).
-          Each card has a CIRCULAR photo with the category name overlaid on
-          it — nothing else, no subtitle, no count. The active card gets a
-          gold border and a gold ring. Clicking one filters the menu below. */}
+          Each card has a CIRCULAR photo with the category name BELOW it
+          (never overlaid — the circle's curved edge clipped long names
+          on mobile). The active card gets a gold border and a gold ring.
+          Clicking one filters the menu below. */}
       <section className="mx-auto w-[min(1200px,100%-32px)] py-14 sm:py-16">
         <div className="text-center">
           <h2 className="font-display text-3xl font-bold text-forest sm:text-4xl">
@@ -540,19 +541,15 @@ export default function HomePage() {
                       alt={c.label}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 to-transparent" />
-                    <span className="absolute inset-x-2 bottom-3 text-center text-[12px] font-bold leading-[1.2] text-white drop-shadow line-clamp-2 sm:bottom-3.5 sm:text-[13px]">
-                      {c.label}
-                    </span>
                   </span>
                 ) : (
                   <span className="relative grid h-28 w-28 shrink-0 place-items-center rounded-full bg-forest ring-1 ring-line sm:h-28 sm:w-28">
                     <ConeLogo className="h-12 w-12" />
-                    <span className="absolute inset-x-2 bottom-3 text-center text-[12px] font-bold leading-[1.2] text-white line-clamp-2 sm:bottom-3.5 sm:text-[13px]">
-                      {c.label}
-                    </span>
                   </span>
                 )}
+                <span className="mt-3 min-h-[2.4em] text-center text-[13px] font-bold leading-[1.2] text-forest line-clamp-2 sm:text-sm">
+                  {c.label}
+                </span>
               </button>
             );
           })}
