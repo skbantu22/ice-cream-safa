@@ -63,6 +63,9 @@ export default function ProductModal({
 }) {
   const [qty, setQty] = useState(1);
   const [lightbox, setLightbox] = useState(false);
+  /* Video in the gallery — when true the main 16/9 area shows the video
+   * player instead of a photo (the video is the 4th gallery item). */
+  const [showVideo, setShowVideo] = useState(false);
 
   /* Gallery — every item has 2–3 angle photos (item.photos); when absent
    * the single main photo is used. Reset the selected photo + quantity
@@ -72,6 +75,7 @@ export default function ProductModal({
   useEffect(() => {
     setPhotoIdx(0);
     setQty(1);
+    setShowVideo(false);
   }, [item.id]);
 
   useEffect(() => {
@@ -121,46 +125,91 @@ export default function ProductModal({
           </button>
 
           <div className="relative">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={photos[photoIdx]}
-              alt={item.name}
-              onClick={() => setLightbox(true)}
-              className="aspect-video w-full cursor-zoom-in object-cover"
-            />
-            <button
-              type="button"
-              onClick={() => setLightbox(true)}
-              className="absolute bottom-3 end-3 flex items-center gap-1.5 bg-forest/85 px-3 py-2 text-xs font-bold text-white transition hover:bg-forest"
-            >
-              <ZoomIcon className="h-4 w-4" /> {t(lang, "modal.tapZoom")}
-            </button>
+            {showVideo && (videoEmbed || videoFile) ? (
+              <div className="aspect-video w-full bg-forest-3">
+                {videoEmbed ? (
+                  <iframe
+                    src={videoEmbed}
+                    title={`${item.name} video`}
+                    className="h-full w-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <video src={videoFile!} controls autoPlay playsInline preload="metadata" className="h-full w-full object-cover" />
+                )}
+              </div>
+            ) : (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={photos[photoIdx]}
+                  alt={item.name}
+                  onClick={() => setLightbox(true)}
+                  className="aspect-video w-full cursor-zoom-in object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => setLightbox(true)}
+                  className="absolute bottom-3 end-3 flex items-center gap-1.5 bg-forest/85 px-3 py-2 text-xs font-bold text-white transition hover:bg-forest"
+                >
+                  <ZoomIcon className="h-4 w-4" /> {t(lang, "modal.tapZoom")}
+                </button>
+              </>
+            )}
             <span className="absolute start-3 top-3 bg-forest px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
               {categoryLabel}
             </span>
           </div>
 
           {/* Gallery thumbnails — tap one to see the product from another
-              angle; the active photo gets a gold ring. */}
-          {photos.length > 1 && (
+              angle; the active photo gets a gold ring. When the item has a
+              video it appears here too (play tile) and plays in the main
+              area above. */}
+          {(photos.length > 1 || videoEmbed || videoFile) && (
             <div className="flex gap-2 bg-white px-4 pt-3 sm:px-6">
               {photos.map((p, i) => (
                 <button
                   key={p + i}
                   type="button"
-                  onClick={() => setPhotoIdx(i)}
+                  onClick={() => {
+                    setPhotoIdx(i);
+                    setShowVideo(false);
+                  }}
                   aria-label={`View photo ${i + 1} of ${item.name}`}
-                  aria-pressed={i === photoIdx}
+                  aria-pressed={i === photoIdx && !showVideo}
                   className={`relative h-16 w-16 shrink-0 overflow-hidden transition sm:h-20 sm:w-20 ${
-                    i === photoIdx ? "ring-2 ring-gold" : "opacity-70 ring-1 ring-line hover:opacity-100"
+                    i === photoIdx && !showVideo ? "ring-2 ring-gold" : "opacity-70 ring-1 ring-line hover:opacity-100"
                   }`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
+              {(videoEmbed || videoFile) && (
+                <button
+                  key="video"
+                  type="button"
+                  onClick={() => setShowVideo(true)}
+                  aria-label={`Play video of ${item.name}`}
+                  aria-pressed={showVideo}
+                  className={`relative h-16 w-16 shrink-0 overflow-hidden transition sm:h-20 sm:w-20 ${
+                    showVideo ? "ring-2 ring-gold" : "opacity-80 ring-1 ring-line hover:opacity-100"
+                  }`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photos[0]} alt="" className="h-full w-full object-cover" />
+                  <span className="absolute inset-0 flex items-center justify-center bg-forest/55">
+                    <svg viewBox="0 0 24 24" className="h-7 w-7 text-white" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l11-6.5z" />
+                    </svg>
+                  </span>
+                </button>
+              )}
               <span className="ms-1 self-center text-xs font-bold text-mut">
-                {t(lang, "modal.photos", { i: photoIdx + 1, n: photos.length })}
+                {showVideo
+                  ? t(lang, "modal.video")
+                  : t(lang, "modal.photos", { i: photoIdx + 1, n: photos.length })}
               </span>
             </div>
           )}
@@ -218,27 +267,6 @@ export default function ProductModal({
                       {flavourLabel(lang, f)}
                     </span>
                   ))}
-                </div>
-              </div>
-            )}
-
-            {(videoEmbed || videoFile) && (
-              <div className="mt-6">
-                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-forest-soft">
-                  {t(lang, "modal.video")}
-                </p>
-                <div className="mt-2 aspect-video w-full overflow-hidden bg-forest-3">
-                  {videoEmbed ? (
-                    <iframe
-                      src={videoEmbed}
-                      title={`${item.name} video`}
-                      className="h-full w-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  ) : (
-                    <video src={videoFile!} controls playsInline preload="metadata" className="h-full w-full object-cover" />
-                  )}
                 </div>
               </div>
             )}
