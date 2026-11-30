@@ -194,7 +194,13 @@ export default function ProductPage() {
           <div>
             <div className="relative overflow-hidden bg-cream-2">
               {showVideo && (videoEmbed || videoFile) ? (
-                <div className="aspect-square w-full bg-forest-3">
+                <div
+                  className={`w-full bg-forest-3 ${
+                    item.video.includes("/shorts/")
+                      ? "mx-auto aspect-[9/16] max-w-[360px]"
+                      : "aspect-square"
+                  }`}
+                >
                   {videoEmbed ? (
                     <iframe
                       src={videoEmbed}
@@ -355,7 +361,13 @@ export default function ProductPage() {
             <h2 className="font-display text-2xl font-extrabold text-forest">
               {t(lang, "modal.video")}
             </h2>
-            <div className="mt-4 aspect-video w-full max-w-2xl overflow-hidden bg-forest-3">
+            <div
+              className={`mt-4 overflow-hidden bg-forest-3 ${
+                item.video.includes("/shorts/")
+                  ? "mx-auto aspect-[9/16] w-full max-w-[360px]"
+                  : "aspect-video w-full max-w-2xl"
+              }`}
+            >
               {videoEmbed ? (
                 <iframe
                   src={videoEmbed}
