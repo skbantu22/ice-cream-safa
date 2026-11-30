@@ -124,6 +124,37 @@ export default function ProductModal({
             <CloseIcon className="h-5 w-5" />
           </button>
 
+          {/* Top bar — Back + breadcrumb FIRST, above the photo, sticky so it
+              stays at the top while scrolling the details. Back returns to
+              the item's category (menu filtered to it). */}
+          <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line bg-white px-4 py-3 sm:px-6">
+            <button
+              type="button"
+              onClick={() => onBackToCategory(categoryId)}
+              className="flex items-center gap-1.5 text-sm font-bold text-forest transition hover:text-gold"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+              {t(lang, "modal.backTo", { cat: categoryLabel })}
+            </button>
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-forest-soft">
+              <button type="button" onClick={onGoHome} className="transition hover:text-gold">
+                {t(lang, "modal.home")}
+              </button>
+              <span aria-hidden="true" className="text-gold">{lang === "ar" ? "‹" : "›"}</span>
+              <button
+                type="button"
+                onClick={() => onBackToCategory(categoryId)}
+                className="transition hover:text-gold"
+              >
+                {categoryLabel}
+              </button>
+              <span aria-hidden="true" className="text-gold">{lang === "ar" ? "‹" : "›"}</span>
+              <span className="text-forest">{itemNameFor(lang, item.id, item.name)}</span>
+            </nav>
+          </div>
+
           <div className="relative">
             {showVideo && (videoEmbed || videoFile) ? (
               <div className="aspect-video w-full bg-forest-3">
@@ -215,43 +246,20 @@ export default function ProductModal({
           )}
 
           <div className="p-6 sm:p-8">
-            {/* Breadcrumb + Back — like a normal e-commerce site: Home ›
-                Category › Item. Back returns to the item's category (menu
-                filtered to it), not to the top of the home page. Sticky so it
-                stays at the top while scrolling the details. */}
-            <div className="sticky top-0 z-10 -mx-6 -mt-6 mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line bg-white px-6 py-3 sm:-mx-8 sm:-mt-8 sm:px-8">
-              <button
-                type="button"
-                onClick={() => onBackToCategory(categoryId)}
-                className="flex items-center gap-1.5 text-sm font-bold text-forest transition hover:text-gold"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square" aria-hidden="true">
-                  <path d="M15 5l-7 7 7 7" />
-                </svg>
-                {t(lang, "modal.backTo", { cat: categoryLabel })}
-              </button>
-              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-forest-soft">
-                <button type="button" onClick={onGoHome} className="transition hover:text-gold">
-                  {t(lang, "modal.home")}
-                </button>
-                <span aria-hidden="true" className="text-gold">{lang === "ar" ? "‹" : "›"}</span>
-                <button
-                  type="button"
-                  onClick={() => onBackToCategory(categoryId)}
-                  className="transition hover:text-gold"
-                >
-                  {categoryLabel}
-                </button>
-                <span aria-hidden="true" className="text-gold">{lang === "ar" ? "‹" : "›"}</span>
-                <span className="text-forest">{itemNameFor(lang, item.id, item.name)}</span>
-              </nav>
-            </div>
             <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-gold">
               {categoryLabel}
             </p>
             <h3 className="mt-2 font-display text-3xl font-extrabold leading-tight text-forest sm:text-4xl">
               {itemNameFor(lang, item.id, item.name)}
             </h3>
+            <div className="mt-3 flex items-baseline gap-2">
+              <p className="font-display text-3xl font-extrabold leading-none text-gold">
+                {formatPrice(item.price, currency, lang)}
+              </p>
+              <p className="text-xs font-bold text-forest-soft">
+                {t(lang, "modal.flatNote")}
+              </p>
+            </div>
             <p className="mt-3 text-base leading-relaxed text-forest-soft">{item.description}</p>
 
             {item.flavours.length > 0 && (
@@ -271,17 +279,6 @@ export default function ProductModal({
                 </div>
               </div>
             )}
-
-            <div className="mt-6 flex items-center gap-4 border-t border-line pt-5">
-              <div>
-                <p className="font-display text-3xl font-extrabold leading-none text-gold">
-                  {formatPrice(item.price, currency, lang)}
-                </p>
-                <p className="mt-1 text-xs font-bold text-forest-soft">
-                  {t(lang, "modal.flatNote")}
-                </p>
-              </div>
-            </div>
 
             <div className="mt-5 flex items-center gap-3">
               <div className="flex items-center border-2 border-forest">
