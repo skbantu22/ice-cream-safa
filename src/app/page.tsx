@@ -90,6 +90,7 @@ function ConeLogo({ className }: { className?: string }) {
 
 export default function HomePage() {
   const [content, setContent] = useState<SiteContent>(DEFAULT_CONTENT);
+  const [loaded, setLoaded] = useState(false);
   const [activeCat, setActiveCat] = useState<string>("all");
   const [cart, setCart] = useState<Record<string, number>>({});
   const [cartOpen, setCartOpen] = useState(false);
@@ -115,7 +116,9 @@ export default function HomePage() {
   }, [paused, timerTick]);
 
   useEffect(() => {
-    fetchContent().then(setContent);
+    fetchContent()
+      .then(setContent)
+      .finally(() => setLoaded(true));
     try {
       const saved = localStorage.getItem(CART_KEY);
       if (saved) setCart(JSON.parse(saved) as Record<string, number>);
@@ -291,8 +294,8 @@ export default function HomePage() {
               onClick={() => goSlide(i)}
               aria-label={t(lang, "hero.goToSlide", { n: i + 1, title: s.title })}
               aria-current={i === slide}
-              className={`h-[8px] cursor-pointer border-0 p-0 transition-all duration-300 ${
-                i === slide ? "w-[22px] rounded-full bg-gold-2" : "w-[8px] rounded-full bg-white/50 hover:bg-white/80"
+              className={`h-2.5 cursor-pointer border-0 p-0 transition-all duration-300 ${
+                i === slide ? "w-[26px] rounded-full bg-gold-2" : "w-2.5 rounded-full bg-white/50 hover:bg-white/80"
               }`}
             />
           ))}
@@ -337,7 +340,7 @@ export default function HomePage() {
                   document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" });
                 }}
                 aria-pressed={isActive}
-                className={`group flex flex-col items-center rounded-none bg-cream px-3 py-5 text-center transition duration-300 ${
+                className={`group flex flex-col items-center justify-center rounded-none bg-cream px-3 py-4 text-center transition duration-300 ${
                   isActive
                     ? "border-2 border-gold shadow-[0_8px_24px_rgba(30,138,74,0.08)]"
                     : "border border-line hover:border-gold"
@@ -384,7 +387,7 @@ export default function HomePage() {
         </div>
 
         {/* Category tabs — Bismillah tab style: gold underline on active */}
-        <div className="no-scrollbar -mx-4 mt-6 flex gap-1 overflow-x-auto border-b-2 border-line px-4">
+        <div className="no-scrollbar -mx-4 mt-6 flex gap-1 overflow-x-auto border-b-2 border-line px-4 [mask-image:linear-gradient(to_right,black_88%,transparent)]">
           <button
             type="button"
             onClick={() => setActiveCat("all")}
@@ -414,7 +417,9 @@ export default function HomePage() {
           ))}
         </div>
 
-        {visible.length === 0 ? (
+        {!loaded ? (
+          <p className="py-16 text-center text-mut">{t(lang, "menu.loading")}</p>
+        ) : visible.length === 0 ? (
           <p className="py-16 text-center text-mut">
             {t(lang, "menu.empty")}
           </p>
@@ -512,7 +517,7 @@ export default function HomePage() {
                 </a>
               </div>
               <p className="mt-5 text-sm text-gold-2">
-                {shop.nameAr} — {shop.phoneDisplay}
+                {shop.nameAr} — <span dir="ltr">{shop.phoneDisplay}</span>
               </p>
             </div>
           </div>
@@ -547,7 +552,7 @@ export default function HomePage() {
         target="_blank"
         rel="noreferrer"
         aria-label={t(lang, "float.chat")}
-        className="fixed end-5 bottom-20 z-[100] flex h-14 w-14 items-center justify-center bg-whatsapp text-white shadow-xl transition hover:brightness-110 sm:bottom-5"
+        className="fixed end-5 bottom-5 z-[100] hidden h-14 w-14 items-center justify-center bg-whatsapp text-white shadow-xl transition hover:brightness-110 sm:flex"
       >
         <WhatsAppIcon className="h-7 w-7" />
       </a>

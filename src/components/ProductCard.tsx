@@ -45,7 +45,7 @@ export default function ProductCard({
         <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-gold">
           {categoryLabel}
         </p>
-        <h3 className="mt-1 truncate font-display text-lg font-bold leading-snug text-forest sm:text-[22px]">
+        <h3 className="mt-1 line-clamp-2 font-display text-lg font-bold leading-snug text-forest sm:text-[22px]">
           <Link href={`/product/${item.id}`} className="hover:text-gold">
             {name}
           </Link>

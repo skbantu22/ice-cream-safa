@@ -155,7 +155,7 @@ export default function ProductPage() {
 
   if (!item) {
     return (
-      <div className="flex min-h-screen flex-col bg-white font-sans text-forest">
+      <div className="flex min-h-screen flex-col bg-white pb-16 font-sans text-forest sm:pb-0">
         <SiteHeader lang={lang} setLang={setLang} cartCount={cartCount} onCartOpen={() => setCartOpen(true)} shop={shop} />
         <main className="mx-auto flex w-[min(1200px,100%-32px)] flex-1 flex-col items-center justify-center py-24 text-center">
           <p className="font-display text-3xl font-extrabold text-forest">{t(lang, "product.notFound")}</p>
@@ -169,7 +169,7 @@ export default function ProductPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white font-sans text-forest">
+    <div className="flex min-h-screen flex-col bg-white pb-16 font-sans text-forest sm:pb-0">
       <SiteHeader lang={lang} setLang={setLang} cartCount={cartCount} onCartOpen={() => setCartOpen(true)} shop={shop} />
 
       <main className="mx-auto w-[min(1200px,100%-32px)] flex-1 pb-24 sm:pb-16">
@@ -198,7 +198,7 @@ export default function ProductPage() {
                 <div
                   className={`w-full bg-forest-3 ${
                     item.video?.includes("/shorts/")
-                      ? "mx-auto aspect-[9/16] max-w-[360px]"
+                      ? "mx-auto aspect-[9/16] max-w-[320px]"
                       : "aspect-square"
                   }`}
                 >
@@ -226,7 +226,7 @@ export default function ProductPage() {
                   <button
                     type="button"
                     onClick={() => setLightbox(true)}
-                    className="absolute bottom-3 end-3 flex items-center gap-1.5 bg-forest/85 px-3 py-2 text-xs font-bold text-white transition hover:bg-forest"
+                    className="absolute bottom-3 start-3 flex items-center gap-1.5 bg-forest/85 px-3 py-2 text-xs font-bold text-white transition hover:bg-forest"
                   >
                     <ZoomIcon className="h-4 w-4" /> {t(lang, "modal.tapZoom")}
                   </button>
@@ -292,8 +292,8 @@ export default function ProductPage() {
             <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight text-forest sm:text-4xl">
               {itemNameFor(lang, item.id, item.name)}
             </h1>
-            <div className="mt-3 flex items-baseline gap-2">
-              <p className="font-display text-3xl font-extrabold leading-none text-gold">
+            <div className="mt-3 flex flex-wrap items-baseline gap-2">
+              <p className="whitespace-nowrap font-display text-3xl font-extrabold leading-none text-gold">
                 {formatPrice(item.price, content.currency, lang)}
               </p>
               <p className="text-xs font-bold text-forest-soft">{t(lang, "modal.flatNote")}</p>
@@ -365,7 +365,7 @@ export default function ProductPage() {
             <div
               className={`mt-4 overflow-hidden bg-forest-3 ${
                 item.video?.includes("/shorts/")
-                  ? "mx-auto aspect-[9/16] w-full max-w-[360px]"
+                  ? "mx-auto aspect-[9/16] w-full max-w-[320px]"
                   : "aspect-video w-full max-w-2xl"
               }`}
             >
@@ -423,7 +423,7 @@ export default function ProductPage() {
         target="_blank"
         rel="noreferrer"
         aria-label={t(lang, "float.chat")}
-        className="fixed end-5 bottom-20 z-[100] flex h-14 w-14 items-center justify-center bg-whatsapp text-white shadow-xl transition hover:brightness-110 sm:bottom-5"
+        className="fixed end-5 bottom-5 z-[100] hidden h-14 w-14 items-center justify-center bg-whatsapp text-white shadow-xl transition hover:brightness-110 sm:flex"
       >
         <WhatsAppIcon className="h-7 w-7" />
       </a>

@@ -121,6 +121,7 @@ const STRINGS: Dict = {
     en: "No items in this category yet — check back soon, or ask us on WhatsApp.",
     ar: "لا توجد أصناف في هذه الفئة بعد — عُد قريباً، أو اسألنا عبر واتساب.",
   },
+  "menu.loading": { en: "Loading the menu…", ar: "جارٍ تحميل القائمة…" },
   "menu.flatPrice": { en: "Flat price", ar: "سعر موحد" },
   "menu.buyNow": { en: "Buy now", ar: "اشترِ الآن" },
   "menu.details": { en: "Details", ar: "التفاصيل" },
