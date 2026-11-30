@@ -4,15 +4,15 @@
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Ice Cream Safa — Bismillah Hotel style:
-   * deep green + gold + warm cream. Sharp 2px corners throughout. */
-  --color-forest: #0e3b2e;
-  --color-forest-2: #14523f;
-  --color-forest-3: #0a2b21;
-  --color-forest-soft: #3d5a4e;
+  /* Ice Cream Safa — preview palette (bright green + gold + warm cream).
+   * Matches the approved New Design Preview. Sharp 2px corners throughout. */
+  --color-forest: #1e8a4a;
+  --color-forest-2: #2cb165;
+  --color-forest-3: #0f5230;
+  --color-forest-soft: #2f7a52;
 
-  --color-gold: #c9972f;
-  --color-gold-2: #e4b855;
+  --color-gold: #eab308;
+  --color-gold-2: #ffd94d;
 
   --color-cream: #fbf6ec;
   --color-cream-2: #f3ead7;

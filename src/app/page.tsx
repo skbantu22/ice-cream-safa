@@ -60,12 +60,12 @@ const HERO_SLIDES: HeroSlide[] = [
     pos: "object-[center_55%]",
   },
   {
-    photo: "/photos/hd-waffle.jpg",
-    alt: "Berry sundae with waffle in a cafe",
+    photo: "/photos/hd-choc-sundae.jpg",
+    alt: "Chocolate sundae with cherry and whipped cream",
     eyebrow: "Ice Cream Safa · Al Nuzha, Makkah",
-    title: "Chocolate waffle bowls",
-    text: "Chocolate waffle bowls piled with soft-serve, crushed nuts and a wafer stick — the one everyone photographs.",
-    pos: "object-[70%_50%]",
+    title: "Chocolate sundaes, made fresh",
+    text: "Rich chocolate sundaes with whipped cream, a cherry and chocolate sauce — every spoonful just 10 SAR.",
+    pos: "object-center",
   },
 ];
 const SLIDE_MS = 5000;
@@ -456,26 +456,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Strip — cream, gold side borders (Bismillah style) */}
-      <section className="border-b border-line bg-cream-2">
-        <div className="mx-auto grid w-[min(1200px,100%-32px)] grid-cols-2 gap-3 py-5 lg:grid-cols-4">
-          {[
-            [t(lang, "strip.1t"), t(lang, "strip.1s")],
-            [t(lang, "strip.2t"), t(lang, "strip.2s")],
-            [t(lang, "strip.3t"), t(lang, "strip.3s")],
-            [t(lang, "strip.4t"), t(lang, "strip.4s")],
-          ].map(([b, s], i) => (
-            <div
-              key={b}
-              className={`flex flex-col border-s-[3px] py-1 ps-4 text-sm text-mut ${i === 0 ? "border-gold" : "border-gold-2"}`}
-            >
-              <b className="text-[15px] text-forest">{b}</b>
-              <span>{s}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Flavour marquee — gold band */}
       <div className="overflow-hidden bg-gold py-2.5" aria-hidden="true">
         <div className="flex w-max animate-marquee gap-0">
@@ -567,7 +547,7 @@ export default function HomePage() {
         </div>
 
         {/* Category tabs — Bismillah tab style: gold underline on active */}
-        <div className="no-scrollbar -mx-4 mt-10 flex gap-1 overflow-x-auto border-b-2 border-line px-4">
+        <div className="no-scrollbar -mx-4 mt-6 flex gap-1 overflow-x-auto border-b-2 border-line px-4">
           <button
             type="button"
             onClick={() => setActiveCat("all")}

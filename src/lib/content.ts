@@ -103,7 +103,6 @@ export const AVAILABLE_PHOTOS: { path: string; label: string }[] = [
   { path: "/photos/hd-choc-cone.jpg", label: "HD — Chocolate & strawberry cone" },
   { path: "/photos/hd-vanilla-cone.jpg", label: "HD — Vanilla soft-serve cone" },
   { path: "/photos/hd-cups.jpg", label: "HD — Sundae cup with sprinkles" },
-  { path: "/photos/hd-waffle.jpg", label: "HD — Berry sundae & waffle" },
   { path: "/photos/hd-box.jpg", label: "HD — Four cones, yellow" },
   { path: "/photos/hd-mini.jpg", label: "HD — Mint & raspberry cone" },
   { path: "/photos/hd-special.jpg", label: "HD — Triple-scoop sundae" },

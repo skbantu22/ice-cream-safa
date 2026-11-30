@@ -68,16 +68,6 @@ const STRINGS: Dict = {
   "hero.orderNow": { en: "Order Now", ar: "اطلب الآن" },
   "hero.goToSlide": { en: "Go to slide {n}: {title}", ar: "الانتقال إلى الشريحة {n}: {title}" },
 
-  /* Feature strip */
-  "strip.1t": { en: "Fresh soft-serve", ar: "سوفت سيرف طازج" },
-  "strip.1s": { en: "Made fresh every day", ar: "يُحضَّر طازجاً كل يوم" },
-  "strip.2t": { en: "Everything 10 SAR", ar: "كل شيء بـ 10 ريال" },
-  "strip.2s": { en: "One flat price, no surprises", ar: "سعر موحد واحد، بدون مفاجآت" },
-  "strip.3t": { en: "WhatsApp ordering", ar: "الطلب عبر واتساب" },
-  "strip.3s": { en: "Order & collect from the shop", ar: "اطلب واستلم من المحل" },
-  "strip.4t": { en: "Al Nuzha, Makkah", ar: "حي النزهة، مكة" },
-  "strip.4s": { en: "Find us in the heart of Makkah", ar: "تجدنا في قلب مكة" },
-
   /* Categories section */
   "cat.heading": { en: "Our Menu Categories", ar: "فئات قائمتنا" },
   "cat.sub": {
