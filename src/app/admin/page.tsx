@@ -165,37 +165,41 @@ export default function AdminPage() {
       <main className="flex min-h-screen items-center justify-center bg-forest-3 px-4 py-8">
         <form
           onSubmit={login}
-          className="w-full max-w-sm rounded-sm border-t-4 border-gold bg-white p-7 shadow-xl"
+          className="w-full max-w-sm rounded-sm bg-white p-8 text-center shadow-2xl"
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-sm bg-gold font-display text-2xl font-extrabold text-forest">
-            S
-          </div>
-          <h1 className="mt-4 font-display text-2xl font-extrabold text-forest">Ice Cream Safa</h1>
-          <p className="mt-0.5 text-xs font-extrabold uppercase tracking-[0.2em] text-gold">
-            Admin panel
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/safa-logo.jpg"
+            alt="Ice Cream Safa logo"
+            className="mx-auto h-20 w-20 rounded-full object-cover ring-2 ring-gold"
+          />
+          <h1 className="mt-4 font-display text-3xl font-extrabold text-forest">Ice Cream Safa</h1>
+          <p className="mt-1 text-xs font-extrabold uppercase tracking-[0.3em] text-gold">
+            Login
           </p>
-          <p className="mt-2 text-sm text-mut">
-            Sign in to change the menu, prices, photos and shop info.
+          <span className="mx-auto mt-3 block h-[3px] w-10 bg-gold" />
+          <p className="mt-3 text-sm text-mut">
+            Sign in to manage the menu, prices and photos.
           </p>
-          <label className="mt-5 block text-sm font-bold text-forest">
+          <label className="mt-6 block text-left text-sm font-bold text-forest">
             Password
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="mt-1 w-full rounded-sm border-2 border-line px-3 py-2.5 outline-none focus:border-gold"
-              placeholder="Admin password"
+              placeholder="Password"
               autoFocus
             />
           </label>
-          {loginError && <p className="mt-3 rounded-sm bg-red-50 px-3 py-2 text-sm font-bold text-red-700">{loginError}</p>}
+          {loginError && <p className="mt-3 rounded-sm bg-red-50 px-3 py-2 text-left text-sm font-bold text-red-700">{loginError}</p>}
           <button
             type="submit"
-            className="mt-4 w-full rounded-sm bg-gold py-3 font-display font-extrabold text-white hover:bg-gold-2 hover:text-forest"
+            className="mt-5 w-full rounded-sm bg-gold py-3 font-display text-base font-extrabold text-white hover:bg-gold-2 hover:text-forest"
           >
-            Sign in
+            Login
           </button>
-          <a href="/" className="mt-2 block text-center text-sm font-bold text-gold">
+          <a href="/" className="mt-3 block text-sm font-bold text-gold">
             ← Back to the website
           </a>
         </form>
