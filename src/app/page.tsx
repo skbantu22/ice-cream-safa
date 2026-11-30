@@ -549,7 +549,7 @@ export default function HomePage() {
                   </span>
                 )}
                 <span className="mt-3 min-h-[2.4em] text-center text-[13px] font-bold leading-[1.2] text-forest line-clamp-2 sm:text-sm">
-                  {c.label}
+                  {catLabel.get(c.id) ?? c.label}
                 </span>
               </button>
             );
