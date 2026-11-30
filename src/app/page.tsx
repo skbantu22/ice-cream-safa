@@ -302,14 +302,6 @@ export default function HomePage() {
               alt="Ice Cream Safa — Sweet Moments, Happy Hearts"
               className="h-12 w-12 shrink-0 rounded-full object-cover"
             />
-            <span className="leading-none">
-              <span className="block font-display text-[20px] font-bold text-forest">
-                Ice Cream Safa
-              </span>
-              <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
-                Makkah · Al Nuzha
-              </span>
-            </span>
           </a>
           <nav className="hidden items-center gap-1 text-[15px] font-medium text-forest md:flex">
             <a href="#menu" className="px-3 py-2 hover:text-gold">
@@ -357,6 +349,12 @@ export default function HomePage() {
               className="hidden items-center gap-2 bg-whatsapp px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 sm:flex"
             >
               <WhatsAppIcon className="h-4 w-4" /> {t(lang, "nav.whatsapp")}
+            </a>
+            <a
+              href="/admin"
+              className="hidden items-center gap-2 px-3 py-2.5 text-sm font-semibold text-forest transition hover:text-gold sm:flex"
+            >
+              {t(lang, "nav.adminLogin")}
             </a>
             <button
               type="button"
@@ -410,14 +408,14 @@ export default function HomePage() {
           fills the hero, serif heading + short subtitle + gold pill
           "Order Now" sit on the photo's lower-left over a soft dark shade,
           small dots at the bottom (active = gold pill). Compact banner
-          (240px mobile / 340px tablet / 380px desktop). The HD photos are
+          (240px mobile / 340px tablet / 520px desktop). The HD photos are
           landscape now, so full-bleed works on mobile too. 0.9s fade,
           rise-in text, auto-rotates every 5s, pauses on hover, swipes. */}
       <section
         id="top"
         aria-roledescription="carousel"
         aria-label="Ice Cream Safa highlights"
-        className="relative h-[240px] touch-pan-y overflow-hidden bg-forest sm:h-[340px] lg:h-[380px]"
+        className="relative h-[240px] touch-pan-y overflow-hidden bg-forest sm:h-[340px] lg:h-[520px]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onTouchStart={(e) => {

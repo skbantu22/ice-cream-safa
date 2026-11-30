@@ -44,7 +44,7 @@ export default function AdminPage() {
   const [search, setSearch] = useState("");
   const [filterCat, setFilterCat] = useState("all");
   const [openItemId, setOpenItemId] = useState<string | null>(null);
-  const [status, setStatus] = useState<{ hasToken: boolean; owner: string; repo: string; branch: string } | null>(null);
+  const [status, setStatus] = useState<{ hasToken: boolean; owner: string; repo: string; branch: string; loggedIn?: boolean } | null>(null);
   const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -52,10 +52,8 @@ export default function AdminPage() {
   const dirty = content ? JSON.stringify(content) !== savedJson : false;
 
   useEffect(() => {
-    // If a session cookie already exists, /content.json loads fine but we
-    // still ask for the password each visit unless the server confirms.
-    // Simplest reliable check: try the status endpoint; login is required
-    // to save, and the login form is shown until a successful login.
+    // If a session cookie already exists, the server confirms it via the
+    // status endpoint and a logged-in admin lands straight in the panel.
     fetchContent().then((c) => {
       setContent(c);
       setSavedJson(JSON.stringify(c));
@@ -63,7 +61,10 @@ export default function AdminPage() {
     });
     fetch("/api/admin/status")
       .then((r) => r.json())
-      .then(setStatus)
+      .then((s) => {
+        setStatus(s);
+        if (s && s.loggedIn) setLoggedIn(true);
+      })
       .catch(() => setStatus(null));
   }, []);
 
